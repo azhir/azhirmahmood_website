@@ -34,27 +34,6 @@
   --math-proof-bg: #f6f6f5;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --math-surface: #171717;
-    --math-text: #eeeeec;
-    --math-muted: #aaa69d;
-    --math-border: #373531;
-
-    --math-definition: #9ca9d6;
-    --math-theorem: #8abbb4;
-    --math-example: #d1a06b;
-    --math-remark: #b7a3c9;
-    --math-proof: #aaa9a5;
-
-    --math-definition-bg: #1d2029;
-    --math-theorem-bg: #192421;
-    --math-example-bg: #282119;
-    --math-remark-bg: #241e29;
-    --math-proof-bg: #20201f;
-  }
-}
-
 .math-box {
   --math-accent: var(--math-definition);
   --math-box-bg: var(--math-definition-bg);

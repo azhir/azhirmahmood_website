@@ -1,62 +1,15 @@
 ---
 layout: default
-title: Home
+lab: true
 ---
-
-{% include hero.html %}
-
-<ul class="post-list">
-  {% assign posts = site.posts %}
-
-  {% for post in posts %}
-  <li class="post-item">
-    <span class="post-num">
-      {{ posts.size | minus: forloop.index0 | plus: 0 | prepend: "0" | slice: -2, 2 }}
-    </span>
-
-    <a class="post-card{% unless post.image %} post-card--no-image{% endunless %}" href="{{ post.url | relative_url }}">
-
-      {% if post.image %}
-      <div class="post-card-media">
-        <img
-          src="{% if post.image contains '://' %}{{ post.image }}{% else %}{{ post.image | relative_url }}{% endif %}"
-          alt="{{ post.image_alt | default: post.title }}"
-          loading="lazy"
-        >
-      </div>
-      {% endif %}
-
-      <div class="post-card-body">
-        <p class="post-card-meta">
-          {{ post.date | date: "%b %Y" }}{% if post.tags.size > 0 %} · {{ post.tags | slice: 0, 2 | join: ", " }}{% endif %}{% if post.level %} · {{ post.level }}{% endif %}
-        </p>
-
-        <h2 class="post-card-title">{{ post.title }}</h2>
-        <p class="post-card-excerpt">
-          {% if post.abstract %}
-            {{ post.abstract }}
-          {% else %}
-            {{ post.excerpt | strip_html | strip_newlines | truncatewords: 28 }}
-          {% endif %}
-        </p>
-      </div>
-
-    </a>
-
-  <div class="post-meta">
-    <span class="post-date">{{ post.date | date: "%b %Y" }}</span>
-    {% if post.tags.size > 0 %}
-    <span class="post-tag">{{ post.tags.first }}</span>
-    {% endif %}
-    {% if post.level %}
-    <span class="post-tag post-tag--level">{{ post.level }}</span>
-    {% endif %}
-  </div>
-
-  </li>
-  {% endfor %}
-</ul>
-
-{% if site.posts.size == 0 %}
-<p><em>Nothing posted yet — the first entry goes here.</em></p>
-{% endif %}
+<div class="home">
+{% include home/top.html %}
+{% include home/vision.html %}
+{% include home/programme.html %}
+{% include home/lab.html %}
+{% include home/horizon.html %}
+{% include home/approach.html %}
+{% include home/record.html %}
+{% include home/writing.html %}
+{% include home/contact.html %}
+</div>

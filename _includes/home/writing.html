@@ -1,0 +1,21 @@
+<section id="writing" class="section">
+  <div class="wrap split">
+    <div class="split__label">
+      <p class="eyebrow">07 &middot; Writing</p>
+      <h2 class="h2">Notes from the edge</h2>
+      <p class="split__note">Interactive explainers on the mathematics of learning, and essays on how technology, economies and institutions behave as systems.</p>
+    </div>
+    <div class="split__body">
+      <div class="post-list">
+        {% for post in site.posts limit: 3 %}
+          {% include post-row.html post=post %}
+        {% endfor %}
+      </div>
+      {% assign essays = site.posts | where: "kind", "Essay" %}
+      {% if essays.size == 0 %}
+      <p class="muted-note">Coming next: essays on how technology reshapes society, how to think about representation learning, and why science loses its best ideas when opportunity is concentrated in too few hands.</p>
+      {% endif %}
+      <p class="more-link"><a href="{{ '/writing/' | relative_url }}">All writing &rarr;</a></p>
+    </div>
+  </div>
+</section>

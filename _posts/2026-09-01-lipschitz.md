@@ -1,18 +1,23 @@
 ---
-title: "Neural Networks and Lipschitz Continuity"
+title: "Neural networks and Lipschitz continuity"
+description: >-
+    Why it matters how fast a network’s output can change, and how that
+    bounds the effect of perturbed or corrupted inputs.
+kind: Explainer
 date: 2026-09-01
 
 abstract: >
-    Why are people in machine learning obsessed wither whether their AI architectures are Lipschitz Continous?
+    Why do machine learning researchers care so much about whether their
+    networks are Lipschitz continuous? An interactive introduction.
 
-image: https://media.springernature.com/full/springer-static/image/chp%3A10.1007%2F978-3-030-97833-4_4/MediaObjects/458945_1_En_4_Fig12_HTML.png
-image_alt: "lipshitz functions"
+redirect_from:
+  - /2026/09/01/lipshitz/
 
 tags:
   - maths
   - ai
 
-level: memo
+level: Introductory
 
 published: true
 ---
@@ -24,7 +29,7 @@ At its core, Lipschitz continuity places a limit on how quickly a function is al
 <div class="math-box definition">
 <div class="math-box__title">Definition — Lipschitz continuity</div>
 
-A function $f : \mathbb{R}^n \to \mathbb{R}^m$ is **\(L\)-Lipschitz** if
+A function $f : \mathbb{R}^n \to \mathbb{R}^m$ is <strong>$L$-Lipschitz</strong> if
 
 $$
 \|f(x)-f(y)\| \leq L\|x-y\|,
@@ -85,33 +90,7 @@ $$
 
 This defines two straight lines through the chosen point, with slopes $+L$ and $-L$. Together they form a double cone.
 
-For the function to be \(L\)-Lipschitz, the graph must never enter the forbidden cone, no matter where the cone's origin is placed along the function.
-
-<!-- <div
-  class="media media-figure"
-  style="
-    width: 100px;
-    height: 300px;
-    margin: 0rem 0rem;
-    overflow: hidden;
-    display: grid;
-    place-items: center;
-  "
->
-  <img
-    class="img"
-    src="https://media.springernature.com/full/springer-static/image/chp%3A10.1007%2F978-3-030-97833-4_4/MediaObjects/458945_1_En_4_Fig12_HTML.png"
-    alt="Geometric illustration of Lipschitz continuity using a double cone"
-    style="
-      width: auto;
-      height: auto;
-      max-width: none;
-      margin: 0;
-      transform: rotate(-90deg);
-      object-fit: contain;
-    "
-  >
-</div> -->
+For the function to be $L$-Lipschitz, the graph must never enter the forbidden cone, no matter where the cone's origin is placed along the function.
 
 The important point is that Lipschitz continuity is **not really a statement about how smooth a function looks**.
 
@@ -129,7 +108,7 @@ $$
 f_\theta : x \mapsto y.
 $$
 
-If it has Lipschitz constant \(L\), then
+If it has Lipschitz constant $L$, then
 
 $$
 \|f_\theta(x+\delta)-f_\theta(x)\|

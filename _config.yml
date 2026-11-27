@@ -1,14 +1,34 @@
 title: Azhir Mahmood
-tagline: "Intelligence &middot; Inference &middot; Structure"
+tagline: Mathematics for AI that learns from an imperfect world
 description: >-
-  Azhir's personal site and technical blog — notes on math, code,
-  and whatever else is worth writing down properly.
+  Azhir Mahmood is an applied mathematician and machine learning researcher
+  working on the foundations of AI that learns from imperfect, corrupted data:
+  learning dynamics, inverse problems and optimisation.
 url: "https://azhirmahmood.com"
 baseurl: ""
-# baseurl: ""
+lang: en_GB
 
 author:
   name: Azhir Mahmood
+  url: "https://azhirmahmood.com/about/"
+
+# Contact links, used in the footer, the homepage and post bylines.
+email: azhir.mahmood.21@ucl.ac.uk
+links:
+  linkedin: "https://www.linkedin.com/in/azhir/"
+  scholar: "https://scholar.google.com/citations?user=W9bB1oQAAAAJ&hl=en"
+  x: "https://x.com/azhir_io"
+
+# jekyll-seo-tag: Twitter/X cards and structured data
+twitter:
+  username: azhir_io
+  card: summary
+social:
+  name: Azhir Mahmood
+  links:
+    - "https://www.linkedin.com/in/azhir/"
+    - "https://scholar.google.com/citations?user=W9bB1oQAAAAJ"
+    - "https://x.com/azhir_io"
 
 markdown: kramdown
 kramdown:
@@ -21,10 +41,8 @@ permalink: /:year/:month/:day/:title/
 plugins:
   - jekyll-feed
   - jekyll-sitemap
-
-collections:
-  posts:
-    output: true
+  - jekyll-seo-tag
+  - jekyll-redirect-from
 
 defaults:
   - scope:
@@ -32,6 +50,7 @@ defaults:
       type: "posts"
     values:
       layout: "post"
+      kind: Explainer
 
 sass:
   style: compressed

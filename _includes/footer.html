@@ -1,13 +1,12 @@
-<!-- <footer class="site-footer">
-  <p>&copy; {{ 'now' | date: "%Y" }} All rights reserved.</p>
-</footer>
- -->
-
-
 <footer class="site-footer">
-  <p>
-    &copy; {{ 'now' | date: "%Y" }} All rights reserved
-    <span class="footer-sep">&bull;</span>
-    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-  </p>
+  <div class="wrap site-footer__inner">
+    <span>&copy; {{ 'now' | date: '%Y' }} Azhir Mahmood</span>
+    <nav class="site-footer__nav" aria-label="Elsewhere">
+      <a href="mailto:{{ site.email }}">Email</a>
+      <a href="{{ site.links.linkedin }}">LinkedIn</a>
+      <a href="{{ site.links.scholar }}">Google Scholar</a>
+      <a href="{{ site.links.x }}">X</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </nav>
+  </div>
 </footer>

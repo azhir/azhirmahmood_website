@@ -1,0 +1,8 @@
+<a class="post-row" href="{{ include.post.url | relative_url }}">
+  <span class="post-row__meta">{{ include.post.kind }} &middot; {{ include.post.date | date: "%b %Y" }}</span>
+  <span class="post-row__body">
+    <span class="post-row__title">{{ include.post.title }}</span>
+    <span class="post-row__text">{{ include.post.description | default: include.post.abstract }}</span>
+    <span class="post-row__more">Read{% if include.post.kind == 'Explainer' %} and explore{% endif %} &rarr;</span>
+  </span>
+</a>

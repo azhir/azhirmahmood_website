@@ -1,0 +1,115 @@
+  <section id="lab" style="padding: clamp(80px, 9vw, 136px) 0; background: #070D16; color: #F3F6FA">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box">
+      <p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #7FB2FF">03 · Lab</p>
+      <h2 style="margin: 0; max-width: 22ch; font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.08; letter-spacing: -0.025em; color: #F3F6FA">The research, running live.</h2>
+      <p style="margin: 20px 0 0; max-width: 44rem; font-size: 1.04rem; line-height: 1.7; color: #A9B6C4">Small, exact simulations that run in your browser, each tied to one of the directions above. Fig. 1 at the top of the page covers inverse problems.</p>
+
+      <figure id="fig-2" style="margin: 44px 0 0; padding: clamp(18px, 2.4vw, 28px); background: #0A1320; border: 1px solid #1A2838; border-radius: 6px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 18px">
+          <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: #7D8DA0">Fig. 2 · Dynamics · how eigenvalues govern gradient descent</p>
+          <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 0.78rem; color: #DCE3EA" data-t="aStat"></p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px">
+          <div style="flex: 3 1 420px; min-width: 0">
+            <p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #7D8DA0">a · loss landscape and trajectory · click to choose a starting point</p>
+            <svg viewBox="0 0 360 240" role="img" aria-label="Contours of a quadratic loss with its two eigen-directions, and the path gradient descent takes from the starting point" data-click="aClick" style="display: block; width: 100%; height: auto; background: #070D16; border: 1px solid #16222F; border-radius: 4px; cursor: crosshair">
+              <path fill="none" stroke="#1F3049" stroke-width="1" data-bind="d:aCont"></path>
+              <line stroke="#FF8A65" stroke-width="1" stroke-dasharray="3 4" opacity="0.8" data-bind="x1:aV1x1;y1:aV1y1;x2:aV1x2;y2:aV1y2"></line>
+              <line stroke="#7FB2FF" stroke-width="1" stroke-dasharray="3 4" opacity="0.8" data-bind="x1:aV2x1;y1:aV2y1;x2:aV2x2;y2:aV2y2"></line>
+              <text font-family="JetBrains Mono, monospace" font-size="9" fill="#FF8A65" data-bind="x:aV1lx;y:aV1ly">steep · λ₁</text>
+              <text font-family="JetBrains Mono, monospace" font-size="9" fill="#7FB2FF" data-bind="x:aV2lx;y:aV2ly">flat · λ₂</text>
+              <path fill="none" stroke="#F3F6FA" stroke-width="1.4" stroke-linejoin="round" data-bind="d:aTraj"></path>
+              <path fill="#F3F6FA" data-bind="d:aDots"></path>
+              <circle r="5" fill="#070D16" stroke="#F3F6FA" stroke-width="1.6" data-bind="cx:aSx;cy:aSy"></circle>
+              <circle cx="180" cy="120" r="3" fill="#7FB2FF"></circle>
+            </svg>
+          </div>
+          <div style="flex: 2 1 280px; min-width: 0">
+            <p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #7D8DA0">b · loss over iterations</p>
+            <svg viewBox="0 0 360 240" role="img" aria-label="Loss against iteration number on a log scale" style="display: block; width: 100%; height: auto; background: #070D16; border: 1px solid #16222F; border-radius: 4px">
+              <line x1="30" y1="200" x2="344" y2="200" stroke="#2A3A4E" stroke-width="1"></line>
+              <line x1="30" y1="24" x2="30" y2="200" stroke="#2A3A4E" stroke-width="1"></line>
+              <path fill="none" stroke="#DCE3EA" stroke-width="1.8" data-bind="d:aLoss"></path>
+              <text x="30" y="16" font-family="JetBrains Mono, monospace" font-size="9" fill="#7D8DA0">loss (log)</text>
+              <text x="344" y="226" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#7D8DA0">iterations →</text>
+            </svg>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 22px; padding-top: 18px; border-top: 1px solid #16222F">
+          <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <label for="fig2-kappa" style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 0.72rem; letter-spacing: 0.04em; color: #A9B6C4">condition number κ = λ₁/λ₂ = <span data-t="aKLabel"></span></label>
+            <input id="fig2-kappa" type="range" min="0" max="1.7" step="0.01" data-input="aOnK" style="width: 100%; height: 44px; accent-color: #7FB2FF; cursor: pointer" data-bind="value:aKVal">
+          </div>
+          <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <label for="fig2-eta" style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 0.72rem; letter-spacing: 0.04em; color: #A9B6C4">step size η · λ₁ = <span data-t="aELabel"></span></label>
+            <input id="fig2-eta" type="range" min="0.1" max="2.2" step="0.01" data-input="aOnE" style="width: 100%; height: 44px; accent-color: #7FB2FF; cursor: pointer" data-bind="value:aEVal">
+          </div>
+          <div style="flex: 0 0 auto; display: flex; align-items: flex-end">
+            <button type="button" data-click="aNext" style="height: 44px; padding: 0 16px; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.82rem; color: #F3F6FA; background: transparent; border: 1px solid #2A3A4E; border-radius: 3px; cursor: pointer">New starting point</button>
+          </div>
+        </div>
+        <p aria-live="polite" style="margin: 14px 0 0; min-height: 3.2em; font-size: 0.98rem; line-height: 1.6; color: #DCE3EA" data-t="aMsg"></p>
+        <figcaption style="margin: 10px 0 0; max-width: 56rem; font-size: 0.86rem; line-height: 1.6; color: #7D8DA0">Gradient descent on a two-dimensional quadratic loss. Its behaviour is set by the eigenvalues of the Hessian: the step size must stay below 2/λ₁ for stability, and progress along the flattest direction scales with λ₂. The condition number κ = λ₁/λ₂ controls how slowly training converges. The same spectral picture, in millions of dimensions, is one way into understanding how neural networks train.</figcaption>
+      </figure>
+
+      <figure id="fig-3" style="margin: 28px 0 0; padding: clamp(18px, 2.4vw, 28px); background: #0A1320; border: 1px solid #1A2838; border-radius: 6px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 18px">
+          <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: #7D8DA0">Fig. 3 · Learned fields · a physical field from sparse, noisy observations</p>
+          <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 0.78rem; color: #DCE3EA" data-t="bStat"></p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px">
+          <div style="flex: 1 1 300px; min-width: 0">
+            <p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #7D8DA0">a · true field (hidden from the model)</p>
+            <svg viewBox="0 0 360 200" role="img" aria-label="The true field the model is trying to learn" style="display: block; width: 100%; height: auto; background: #070D16; border: 1px solid #16222F; border-radius: 4px">
+              <g shape-rendering="crispEdges">
+                <path fill="#FF8A65" data-bind="d:tf0"></path><path fill="#D9734F" data-bind="d:tf1"></path><path fill="#A85A40" data-bind="d:tf2"></path>
+                <path fill="#6E3F31" data-bind="d:tf3"></path><path fill="#1A2433" data-bind="d:tf4"></path><path fill="#2C4A73" data-bind="d:tf5"></path>
+                <path fill="#3F6CA8" data-bind="d:tf6"></path><path fill="#5A8FD6" data-bind="d:tf7"></path><path fill="#7FB2FF" data-bind="d:tf8"></path>
+              </g>
+            </svg>
+          </div>
+          <div style="flex: 1 1 300px; min-width: 0">
+            <p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #7D8DA0">b · reconstruction · click to add an observation</p>
+            <svg viewBox="0 0 360 200" role="img" aria-label="The model's reconstruction of the field, with the observation points it was given" data-click="bClick" style="display: block; width: 100%; height: auto; background: #070D16; border: 1px solid #16222F; border-radius: 4px; cursor: crosshair">
+              <g shape-rendering="crispEdges">
+                <path fill="#FF8A65" data-bind="d:rf0"></path><path fill="#D9734F" data-bind="d:rf1"></path><path fill="#A85A40" data-bind="d:rf2"></path>
+                <path fill="#6E3F31" data-bind="d:rf3"></path><path fill="#1A2433" data-bind="d:rf4"></path><path fill="#2C4A73" data-bind="d:rf5"></path>
+                <path fill="#3F6CA8" data-bind="d:rf6"></path><path fill="#5A8FD6" data-bind="d:rf7"></path><path fill="#7FB2FF" data-bind="d:rf8"></path>
+              </g>
+              <path fill="#F3F6FA" stroke="#070D16" stroke-width="1" data-bind="d:bObs"></path>
+            </svg>
+          </div>
+          <div style="flex: 1 1 300px; min-width: 0">
+            <p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #7D8DA0">c · the model&rsquo;s own uncertainty</p>
+            <svg viewBox="0 0 360 200" role="img" aria-label="Predicted uncertainty of the reconstruction, low near observations and high far from them" style="display: block; width: 100%; height: auto; background: #070D16; border: 1px solid #16222F; border-radius: 4px">
+              <g shape-rendering="crispEdges" fill="#DCE3EA">
+                <path opacity="0.04" data-bind="d:un0"></path><path opacity="0.16" data-bind="d:un1"></path><path opacity="0.3" data-bind="d:un2"></path>
+                <path opacity="0.46" data-bind="d:un3"></path><path opacity="0.64" data-bind="d:un4"></path><path opacity="0.85" data-bind="d:un5"></path>
+              </g>
+              <path fill="#FF8A65" stroke="#070D16" stroke-width="1" data-bind="d:bObs"></path>
+            </svg>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; font-size: 0.76rem; color: #A9B6C4">
+          <span style="display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-block; width: 22px; height: 8px; background: #FF8A65"></span><span style="display: inline-block; width: 22px; height: 8px; margin-left: -6px; background: #1A2433; border: 1px solid #2A3A4E"></span><span style="display: inline-block; width: 22px; height: 8px; margin-left: -6px; background: #7FB2FF"></span>field value, low → high</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #F3F6FA"></span>noisy observation</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-block; width: 22px; height: 8px; background: #DCE3EA; opacity: 0.7"></span>brighter = less certain</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 22px; padding-top: 18px; border-top: 1px solid #16222F">
+          <div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <label for="fig3-noise" style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 0.72rem; letter-spacing: 0.04em; color: #A9B6C4">measurement noise σ = <span data-t="bNLabel"></span></label>
+            <input id="fig3-noise" type="range" min="0" max="0.4" step="0.01" data-input="bOnN" style="width: 100%; height: 44px; accent-color: #7FB2FF; cursor: pointer" data-bind="value:bNVal">
+          </div>
+          <div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <label for="fig3-ell" style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 0.72rem; letter-spacing: 0.04em; color: #A9B6C4">lengthscale ℓ = <span data-t="bLLabel"></span></label>
+            <input id="fig3-ell" type="range" min="0.05" max="0.4" step="0.01" data-input="bOnL" style="width: 100%; height: 44px; accent-color: #7FB2FF; cursor: pointer" data-bind="value:bLVal">
+          </div>
+          <div style="flex: 0 0 auto; display: flex; align-items: flex-end; gap: 10px">
+            <button type="button" data-click="bAdd" style="height: 44px; padding: 0 16px; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.82rem; color: #070D16; background: #F3F6FA; border: 0; border-radius: 3px; cursor: pointer">Add 10 observations</button>
+            <button type="button" data-click="bReset" style="height: 44px; padding: 0 16px; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.82rem; color: #F3F6FA; background: transparent; border: 1px solid #2A3A4E; border-radius: 3px; cursor: pointer">Reset</button>
+          </div>
+        </div>
+        <figcaption style="margin: 16px 0 0; max-width: 56rem; font-size: 0.86rem; line-height: 1.6; color: #7D8DA0">Random Fourier features approximate a stationary Gaussian process (Rahimi &amp; Recht, 2007), giving a model that is fast to fit and reports its own uncertainty. My <a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/7f63032459a9b644f91373e71b456457-Abstract-Conference.html" style="color: #7FB2FF; text-decoration: underline; text-decoration-color: #2A3A4E; text-underline-offset: 3px">ICLR 2025 paper</a> builds deep networks from layers like this to interpolate satellite observations at global scale. This is a one-layer, two-dimensional toy version, solved exactly in your browser.</figcaption>
+      </figure>
+    </div>
+  </section>

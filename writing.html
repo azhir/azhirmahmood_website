@@ -1,0 +1,41 @@
+---
+layout: page
+title: Writing
+eyebrow: Writing
+heading: Notes from the edge
+lede: Interactive explainers on the mathematics of learning, and essays on how technology, economies and institutions behave as systems.
+---
+{% assign essays = site.posts | where: "kind", "Essay" %}
+{% assign explainers = site.posts | where_exp: "p", "p.kind != 'Essay'" %}
+
+<section class="split">
+  <div class="split__label">
+    <h2 class="h3">Essays</h2>
+    <p class="split__note">Technology, economics and society, written as systems.</p>
+  </div>
+  <div class="split__body">
+    {% if essays.size > 0 %}
+    <div class="post-list">
+      {% for post in essays %}{% include post-row.html post=post %}{% endfor %}
+    </div>
+    {% else %}
+    <div class="post-list">
+      <p class="post-list__empty">The first essays are in progress: how technology reshapes society, how to think about representation learning, how to unlock potential that is currently wasted, and why science loses its best ideas when opportunity is concentrated in too few hands.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="split split--spaced">
+  <div class="split__label">
+    <h2 class="h3">Explainers</h2>
+    <p class="split__note">The mathematics of learning, with simulations you can run.</p>
+  </div>
+  <div class="split__body">
+    <div class="post-list">
+      {% for post in explainers %}{% include post-row.html post=post %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<p class="subscribe">Follow new pieces on <a href="{{ site.links.x }}">X</a>, <a href="{{ site.links.linkedin }}">LinkedIn</a> or <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.</p>
