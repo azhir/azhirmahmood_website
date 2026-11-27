@@ -22,7 +22,7 @@ links:
 # jekyll-seo-tag: Twitter/X cards and structured data
 twitter:
   username: azhir_io
-  card: summary
+  card: summary_large_image
 social:
   name: Azhir Mahmood
   links:
@@ -51,6 +51,10 @@ defaults:
     values:
       layout: "post"
       kind: Explainer
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/social-card.jpg
 
 sass:
   style: compressed

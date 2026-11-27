@@ -184,6 +184,170 @@ section[id], figure[id] { scroll-margin-top: 16px; }
 .home button { transition: opacity 0.15s ease; }
 .home button:hover { opacity: 0.88; }
 
+/* ---------- Homepage hero ---------- */
+
+.hero {
+  background: var(--night);
+  color: var(--on-night);
+}
+
+.hero__grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 48px 72px;
+  padding-top: clamp(56px, 7vw, 104px);
+  padding-bottom: clamp(44px, 5vw, 64px);
+}
+
+.hero__text { flex: 1 1 500px; min-width: 0; }
+
+.hero__title {
+  margin: 0;
+  max-width: 13ch;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(2.8rem, 5.6vw, 4.9rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--on-night);
+}
+
+.hero__lede {
+  margin: 28px 0 0;
+  max-width: 38rem;
+  font-size: 1.12rem;
+  line-height: 1.66;
+  color: var(--on-night-2);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 22px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  border-radius: 3px;
+}
+
+.btn--light { background: var(--on-night); color: var(--night); }
+.btn--light:hover { background: #FFFFFF; color: var(--night); }
+.btn--ghost { border: 1px solid #2A3A4E; color: var(--on-night); font-weight: 500; }
+.btn--ghost:hover { border-color: var(--sky); color: var(--on-night); }
+
+.recon { flex: 0 1 400px; min-width: 0; margin: 0; }
+
+.recon__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--night-2);
+  border: 1px solid #1A2838;
+  border-radius: 6px;
+}
+
+.recon__frame canvas,
+.recon__frame noscript img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.recon__label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  margin: 0;
+  padding: 5px 8px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  color: var(--on-night);
+  background: rgba(7, 13, 22, 0.74);
+  border-radius: 3px;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.recon__controls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.recon__btn {
+  height: 36px;
+  padding: 0 14px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.78rem;
+  color: var(--night);
+  background: var(--on-night);
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.recon__btn--ghost {
+  color: var(--on-night);
+  background: rgba(7, 13, 22, 0.74);
+  border: 1px solid #2A3A4E;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.recon__btn[hidden] { display: none; }
+
+.recon__caption {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #7D8DA0;
+}
+
+.recon__caption span {
+  margin-right: 8px;
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--sky);
+}
+
+.hero__record {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 32px;
+  padding: 18px 0 clamp(48px, 6vw, 72px);
+  border-top: 1px solid var(--night-line);
+  font-size: 0.92rem;
+  color: #DCE3EA;
+}
+
+.hero__record-label {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7D8DA0;
+}
+
+@media (max-width: 900px) {
+  .recon { flex-basis: 100%; max-width: 440px; }
+}
+
 /* ---------- Shared type ---------- */
 
 .eyebrow {
@@ -250,6 +414,47 @@ section[id], figure[id] { scroll-margin-top: 16px; }
 
 .page-body {
   padding: clamp(56px, 7vw, 104px) 0 clamp(72px, 8vw, 120px);
+}
+
+/* ---------- Photos ---------- */
+
+.page-hero__grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px 64px;
+}
+
+.page-hero__text { flex: 1 1 480px; min-width: 0; }
+
+.page-hero__portrait {
+  flex: 0 1 300px;
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 22%;
+  border-radius: 6px;
+  background: var(--night-2);
+}
+
+.photo { margin: 0 0 28px; }
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: var(--paper-2);
+}
+
+.photo figcaption {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ink-3);
 }
 
 /* ---------- Split rows: heading left, content right ---------- */
