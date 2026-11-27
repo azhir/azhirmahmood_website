@@ -3,7 +3,6 @@
     <a class="site-header__name" href="{{ '/' | relative_url }}">Azhir Mahmood</a>
     <nav class="site-nav" aria-label="Primary">
       <a href="{{ '/research/' | relative_url }}"{% if page.url == '/research/' %} aria-current="page"{% endif %}>Research</a>
-      <a href="{{ '/#lab' | relative_url }}">Lab</a>
       <a href="{{ '/writing/' | relative_url }}"{% if page.url == '/writing/' or page.layout == 'post' %} aria-current="page"{% endif %}>Writing</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
       <a class="site-nav__cta" href="{{ '/#contact' | relative_url }}">Contact</a>

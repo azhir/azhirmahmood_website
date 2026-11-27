@@ -2,8 +2,8 @@ title: Azhir Mahmood
 tagline: Mathematics for AI that learns from an imperfect world
 description: >-
   Azhir Mahmood is an applied mathematician and machine learning researcher
-  working on the foundations of AI that learns from imperfect, corrupted data:
-  learning dynamics, inverse problems and optimisation.
+  working on inference from imperfect information: recovering identifiable
+  representations of nature from noisy, incomplete and indirect observations.
 url: "https://azhirmahmood.com"
 baseurl: ""
 lang: en_GB

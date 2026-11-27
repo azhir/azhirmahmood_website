@@ -1,17 +1,27 @@
-  <section id="contact" style="padding: clamp(80px, 9vw, 120px) 0; background: #070D16; color: #F3F6FA">
-    <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 72px">
-      <div style="flex: 999 1 520px; min-width: 0">
-        <p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #7FB2FF">07 · Work with me</p>
-        <h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(2rem, 3.8vw, 3rem); line-height: 1.1; letter-spacing: -0.025em; color: #F3F6FA">Building at the edge of AI and the physical world?</h2>
-        <p style="margin: 18px 0 0; max-width: 40rem; font-size: 1.02rem; color: #A9B6C4">I want to hear from researchers, founders and investors working on AI for science, engineering and medicine, including investors who want a technical read on an AI company. Email is the best way to reach me.</p>
-      </div>
-      <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-        <a href="mailto:azhir.mahmood.21@ucl.ac.uk" style="display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 26px; font-weight: 600; font-size: 0.9rem; text-decoration: none; border-radius: 3px; background: #F3F6FA; color: #070D16">Email me →</a>
-        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px">
-          <a href="https://www.linkedin.com/in/azhir/" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; font-size: 0.84rem; color: #DCE3EA; text-decoration: underline; text-decoration-color: #2A3A4E; text-underline-offset: 5px">LinkedIn</a>
-          <a href="https://scholar.google.com/citations?user=W9bB1oQAAAAJ&amp;hl=en" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; font-size: 0.84rem; color: #DCE3EA; text-decoration: underline; text-decoration-color: #2A3A4E; text-underline-offset: 5px">Google Scholar</a>
-          <a href="https://x.com/azhir_io" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; font-size: 0.84rem; color: #DCE3EA; text-decoration: underline; text-decoration-color: #2A3A4E; text-underline-offset: 5px">X</a>
-        </div>
-      </div>
+<section id="contact" class="help">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--sky">Get in touch</p>
+    <h2 class="help__title">How I can help</h2>
+    <div class="help__cards">
+      <a class="help__card" href="mailto:{{ site.email }}?subject=Technical%20diligence">
+        <span class="help__who">For investors</span>
+        <span class="help__head">A technical read on an AI company</span>
+        <span class="help__text">I&rsquo;ve done technical due diligence on AI companies for several investors. I can tell you whether the science holds up, what is genuinely new, and what will be hard.</span>
+        <span class="help__go">Ask about diligence &rarr;</span>
+      </a>
+      <a class="help__card" href="mailto:{{ site.email }}?subject=Research%20collaboration">
+        <span class="help__who">For researchers</span>
+        <span class="help__head">Collaborate on learning from imperfect data</span>
+        <span class="help__text">Learning dynamics, inverse problems, optimisation, and learning from noisy, incomplete or indirect observations. I&rsquo;m always glad to compare notes or work together.</span>
+        <span class="help__go">Start a conversation &rarr;</span>
+      </a>
+      <a class="help__card" href="mailto:{{ site.email }}?subject=AI%20for%20the%20physical%20world">
+        <span class="help__who">For founders</span>
+        <span class="help__head">AI for science and engineering</span>
+        <span class="help__text">Building AI for the physical industries? I helped scale PhysicsX from its stealth stage, and I&rsquo;m happy to talk through the research and what it takes to make it work in the real world.</span>
+        <span class="help__go">Get in touch &rarr;</span>
+      </a>
     </div>
-  </section>
+    <p class="help__else">Or just say hello: <a href="mailto:{{ site.email }}">Email</a> <a href="{{ site.links.linkedin }}">LinkedIn</a> <a href="{{ site.links.scholar }}">Google Scholar</a> <a href="{{ site.links.x }}">X</a></p>
+  </div>
+</section>

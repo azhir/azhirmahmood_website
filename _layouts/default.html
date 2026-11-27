@@ -10,8 +10,9 @@
     {{ content }}
   </main>
   {% include footer.html %}
+  {% if page.pubs %}<script src="{{ '/assets/js/pubs.js' | relative_url }}" defer></script>{% endif %}
+  {% if page.hero %}<script src="{{ '/assets/js/hero-portrait.js' | relative_url }}" defer></script>{% endif %}
   {% if page.lab %}
-  <script src="{{ '/assets/js/hero-portrait.js' | relative_url }}" defer></script>
   <script src="{{ '/assets/js/lab.js' | relative_url }}" defer></script>
   {% endif %}
 </body>

@@ -9,7 +9,7 @@ layout: default
     {% if page.lede %}<p class="page-hero__lede">{{ page.lede }}</p>{% endif %}
     </div>
     {% if page.portrait %}
-    <img class="page-hero__portrait" src="{{ page.portrait | relative_url }}" alt="{{ page.portrait_alt | default: site.author.name }}" width="1000" height="1500">
+    <img class="page-hero__portrait" src="{{ page.portrait | relative_url }}"{% if page.portrait_small %} srcset="{{ page.portrait_small | relative_url }} 600w, {{ page.portrait | relative_url }} 1000w" sizes="300px"{% endif %} alt="{{ page.portrait_alt | default: site.author.name }}" width="1000" height="1500" decoding="async">
     {% endif %}
   </div>
 </section>

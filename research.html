@@ -1,34 +1,12 @@
 ---
 layout: page
+pubs: true
 title: Research
 eyebrow: Research
 heading: The mathematics of learning from imperfect information.
-lede: I work on optimisation theory, analysis and eigenvalue problems, with applications to inverse problems. The aim is AI that learns reliably from measurements that are indirect, incomplete or corrupted, and that can be trusted in science, medicine and engineering.
+lede: "The question behind my PhD: does nature possess discoverable computational structures that transcend individual physical systems, and could deep learning provide a new mathematical language for expressing them?"
 ---
 <section class="split">
-  <div class="split__label">
-    <h2 class="h3">Programme</h2>
-    <p class="split__note">Three long-term directions. <a href="{{ '/#lab' | relative_url }}">Try the simulations &rarr;</a></p>
-  </div>
-  <div class="split__body">
-    <ol class="numbered">
-      <li>
-        <h3>A spectral theory of learning</h3>
-        <p>Understand what optimisation learns, and in what order, through the eigenstructure of the problem, so that training can be predicted and controlled rather than tuned by trial and error.</p>
-      </li>
-      <li>
-        <h3>Learning without clean data</h3>
-        <p>Methods, with guarantees, that learn directly from corrupted measurements, where the true signal is never observed.</p>
-      </li>
-      <li>
-        <h3>Beyond back-propagation</h3>
-        <p>New ways to train networks that are more parallel and more stable, and better suited to physical problems.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<section class="split split--spaced">
   <div class="split__label">
     <h2 class="h3">Publications</h2>
     <p class="split__note">Full list on <a href="{{ site.links.scholar }}">Google Scholar</a>.</p>
@@ -39,13 +17,62 @@ lede: I work on optimisation theory, analysis and eigenvalue problems, with appl
         <p class="records__meta">ICLR 2025 &middot; main conference</p>
         <p class="records__title"><a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/7f63032459a9b644f91373e71b456457-Abstract-Conference.html">Deep Random Features for Scalable Interpolation of Spatiotemporal Data</a></p>
         <p class="records__authors">W. Chen, <strong>A. Mahmood</strong>, M. Tsamados, S. Takao</p>
-        <p class="records__note">Deep networks built from random-feature layers that interpolate satellite observations at global scale, with calibrated uncertainty.</p>
+        <p class="records__note">Remote-sensing satellites see the Earth one narrow track at a time. The paper builds deep networks whose layers carry the inductive bias of Gaussian processes through random features, so they can fill the gaps between passes at global scale, train with mini-batches, and report calibrated uncertainty.</p>
+        <figure class="fig fig--pub" data-pub="globe">
+          <div class="fig__head">
+            <p class="fig__kicker">Demo &middot; mapping a planet one orbit at a time</p>
+            <p class="fig__stat" data-out="stat" aria-live="polite"></p>
+          </div>
+          <div class="fig__panels">
+            <div class="fig__panel">
+              <p class="fig__label">a &middot; what the satellite has seen</p>
+              <canvas class="fig__canvas fig__canvas--globe" data-canvas="seen" role="img" aria-label="A rotating globe with a satellite orbiting it, leaving tracks of observations"></canvas>
+            </div>
+            <div class="fig__panel">
+              <p class="fig__label" data-out="rightlabel">b &middot; the model&rsquo;s map (fog = still unsure)</p>
+              <canvas class="fig__canvas fig__canvas--globe" data-canvas="map" role="img" aria-label="The model's reconstruction of the whole globe, with fog where it is uncertain"></canvas>
+            </div>
+          </div>
+          <div class="fig__legend">
+            <span><i class="sw sw--ramp"></i>value, low &rarr; high</span>
+            <span><i class="sw sw--white"></i>satellite</span>
+            <span><i class="sw sw--fog"></i>fog: the model is unsure</span>
+          </div>
+          <div class="fig__controls">
+            <button type="button" class="btn-fig" data-act="play">Pause</button>
+            <button type="button" class="btn-fig btn-fig--ghost" data-act="reset">Start again</button>
+            <label class="ctl ctl--check"><input type="checkbox" data-in="truth"><span>compare with the truth</span></label>
+          </div>
+          <figcaption class="fig__caption">Satellites see the Earth one narrow strip at a time. Here a model built from random waves on the sphere watches a single orbiting satellite and, after every pass, repaints the whole planet: filling the gaps between tracks and marking with fog where it is still unsure. The fog clears where the satellite flies. The paper does this at global scale with deep networks of such layers.</figcaption>
+        </figure>
       </li>
       <li>
-        <p class="records__meta">Preprint &middot; arXiv 2025</p>
-        <p class="records__title"><a href="https://arxiv.org/abs/2510.09796">A Unified Framework for Lifted Training and Inversion Approaches</a></p>
+        <p class="records__meta">Handbook of Numerical Analysis &middot; Elsevier &middot; 2026</p>
+        <p class="records__title"><a href="https://doi.org/10.1016/bs.hna.2026.03.001">A Unified Framework for Lifted Training and Inversion Approaches</a></p>
         <p class="records__authors">X. Wang, A. Valavanis, <strong>A. Mahmood</strong>, A. Mang, M. Benning, A. Repetti</p>
-        <p class="records__note">Lifted training, which optimises a network&rsquo;s layers as separate variables instead of by back-propagation, brought into one framework with approaches to inverse problems. <a href="https://scholar.google.com/scholar?cites=9699685467433514553&amp;as_sdt=2005&amp;sciodt=0,5&amp;hl=en">Cited by work from Sakana AI</a>.</p>
+        <p class="records__authors">Chapter 9 in <em>Machine Learning Solutions for Inverse Problems, Part B</em>, pp. 425&ndash;485 &middot; free to read &middot; <a href="https://arxiv.org/abs/2510.09796">arXiv preprint</a></p>
+        <p class="records__note">A general framework that unifies lifted training strategies for deep neural networks, including the Method of Auxiliary Coordinates, Fenchel-lifted models and Lifted Bregman Training. Each reformulates training as a higher-dimensional constrained optimisation problem, addressing well-known limitations of back-propagation: vanishing gradients, limited parallelism and difficulties with non-smooth activations. Convex-analytic tools enable distributed optimisation, support proximal activations and improve the conditioning of the training landscape. The framework extends to inverse problems, covering both the training of specialised unrolled networks and the stable inversion of certain classes of pre-trained models. <a href="https://scholar.google.com/scholar?cites=9699685467433514553&amp;as_sdt=2005&amp;sciodt=0,5&amp;hl=en">Cited by work from Sakana AI</a>.</p>
+        <figure class="fig fig--pub" data-pub="lifted">
+          <div class="fig__head">
+            <p class="fig__kicker">Demo &middot; training a network by cutting the chain</p>
+            <p class="fig__stat" data-out="stat" aria-live="polite"></p>
+          </div>
+          <div class="fig__panels fig__panels--chain">
+            <div class="fig__panel"><p class="fig__label">input &middot; tangled</p><canvas class="fig__canvas fig__canvas--sq" data-canvas="l0" role="img" aria-label="Input data: two interleaved crescents"></canvas></div>
+            <div class="fig__panel"><p class="fig__label">layer 1 &middot; z&#8321;</p><canvas class="fig__canvas fig__canvas--sq" data-canvas="l1" role="img" aria-label="Layer 1 auxiliary variables and the springs to the layer's output"></canvas></div>
+            <div class="fig__panel"><p class="fig__label">layer 2 &middot; z&#8322;</p><canvas class="fig__canvas fig__canvas--sq" data-canvas="l2" role="img" aria-label="Layer 2 auxiliary variables and springs"></canvas></div>
+            <div class="fig__panel"><p class="fig__label">layer 3 &middot; untangled</p><canvas class="fig__canvas fig__canvas--sq" data-canvas="l3" role="img" aria-label="Layer 3 auxiliary variables, with the two classes separated"></canvas></div>
+          </div>
+          <div class="fig__legend">
+            <span><i class="sw sw--sky"></i><i class="sw sw--orange"></i>the two classes</span>
+            <span><i class="sw sw--spring"></i>springs: each layer&rsquo;s output pulled towards its target z</span>
+          </div>
+          <div class="fig__controls">
+            <button type="button" class="btn-fig" data-act="play">Pause</button>
+            <button type="button" class="btn-fig btn-fig--ghost" data-act="reset">New data</button>
+          </div>
+          <figcaption class="fig__caption">Back-propagation trains a network as one long chain: the error at the end must travel back through every layer in turn, fading or exploding as it goes. Lifted training cuts the chain. Every layer gets its own target, z, joined to the previous layer by a spring (a penalty), and all layers move at once. Watch the targets run ahead and the layers catch up, until the springs go slack and the tangled classes come apart.</figcaption>
+        </figure>
       </li>
     </ul>
   </div>
@@ -57,7 +84,7 @@ lede: I work on optimisation theory, analysis and eigenvalue problems, with appl
   </div>
   <div class="split__body">
     <figure class="photo">
-      <img src="{{ '/assets/images/qcon-london-2024.jpg' | relative_url }}" alt="Azhir Mahmood speaking on stage at QCon London 2024" width="1800" height="1200" loading="lazy">
+      <img src="{{ '/assets/images/qcon-london-2024-800.jpg' | relative_url }}" srcset="{{ '/assets/images/qcon-london-2024-800.jpg' | relative_url }} 800w, {{ '/assets/images/qcon-london-2024-1400.jpg' | relative_url }} 1400w" sizes="(max-width: 900px) 92vw, 730px" decoding="async" alt="Azhir Mahmood speaking on stage at QCon London 2024" width="1800" height="1200" loading="lazy">
       <figcaption>Speaking at QCon London, 2024.</figcaption>
     </figure>
     <ul class="records">
