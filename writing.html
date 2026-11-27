@@ -8,7 +8,7 @@ lede: Interactive explainers on the mathematics of learning, and essays on how t
 {% assign essays = site.posts | where: "kind", "Essay" %}
 {% assign explainers = site.posts | where_exp: "p", "p.kind != 'Essay'" %}
 
-<section class="split">
+{% capture essays_section %}
   <div class="split__label">
     <h2 class="h3">Essays</h2>
     <p class="split__note">Technology, economics and society, written as systems.</p>
@@ -20,13 +20,12 @@ lede: Interactive explainers on the mathematics of learning, and essays on how t
     </div>
     {% else %}
     <div class="post-list">
-      <p class="post-list__empty">The first essays are in progress: how technology reshapes society, how to think about representation learning, how to unlock potential that is currently wasted, and why science loses its best ideas when opportunity is concentrated in too few hands.</p>
+      <p class="post-list__empty">The first essays are in progress: how asymmetries of information and power shape societies, how technology reshapes economies, and how to think about representation learning.</p>
     </div>
     {% endif %}
   </div>
-</section>
-
-<section class="split split--spaced">
+{% endcapture %}
+{% capture explainers_section %}
   <div class="split__label">
     <h2 class="h3">Explainers</h2>
     <p class="split__note">The mathematics of learning, with simulations you can run.</p>
@@ -44,6 +43,17 @@ lede: Interactive explainers on the mathematics of learning, and essays on how t
       {% for post in explainers %}{% include post-row.html post=post %}{% endfor %}
     </div>
   </div>
-</section>
+{% endcapture %}
+
+{% comment %}Explainers lead until the first essay is published.{% endcomment %}
+{% if essays.size > 0 %}
+<section class="split">{{ essays_section }}</section>
+
+<section class="split split--spaced">{{ explainers_section }}</section>
+{% else %}
+<section class="split">{{ explainers_section }}</section>
+
+<section class="split split--spaced">{{ essays_section }}</section>
+{% endif %}
 
 <p class="subscribe">Follow new pieces on <a href="{{ site.links.x }}">X</a>, <a href="{{ site.links.linkedin }}">LinkedIn</a> or <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.</p>

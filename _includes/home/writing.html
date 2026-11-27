@@ -7,13 +7,21 @@
     </div>
     <div class="split__body">
       <div class="post-list">
-        {% for post in site.posts limit: 3 %}
+        <a class="post-row" href="{{ '/ideas/' | relative_url }}">
+          <span class="post-row__meta">Interactive &middot; Nov 2026</span>
+          <span class="post-row__body">
+            <span class="post-row__title">Three ideas behind my research</span>
+            <span class="post-row__text">A hidden attractor recovered from one noisy signal, the same constant in three different systems, and a physical law discovered from data. Run them, and break them.</span>
+            <span class="post-row__more">Explore &rarr;</span>
+          </span>
+        </a>
+        {% for post in site.posts limit: 2 %}
           {% include post-row.html post=post %}
         {% endfor %}
       </div>
       {% assign essays = site.posts | where: "kind", "Essay" %}
       {% if essays.size == 0 %}
-      <p class="muted-note">Coming next: essays on how technology reshapes society, how to think about representation learning, and why science loses its best ideas when opportunity is concentrated in too few hands.</p>
+      <p class="muted-note">Coming next: essays on how asymmetries of information and power shape societies, how technology reshapes economies, and how to think about representation learning.</p>
       {% endif %}
       <p class="more-link"><a href="{{ '/writing/' | relative_url }}">All writing &rarr;</a></p>
     </div>
