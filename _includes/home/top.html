@@ -1,13 +1,20 @@
+{%- comment -%}
+  Homepage hero: headline, introduction, start-here links, the pixel portrait
+  (assets/js/hero-portrait.js) and the at-a-glance strip.
+{%- endcomment -%}
 <section id="top" class="hero">
   <div class="wrap hero__grid">
     <div class="hero__text">
-      <p class="eyebrow eyebrow--sky">Applied mathematician &middot; AI researcher</p>
+      <p class="eyebrow eyebrow--sky">Applied mathematics &middot; Machine learning for science</p>
       <h1 class="hero__title">Even corrupted information carries signal.</h1>
-      <p class="hero__lede hero__lede--identity"><strong>I&rsquo;m Azhir Mahmood.</strong> I trained in astrophysics at Cambridge, was on the founding research team at PhysicsX, and now work at UCL on the mathematics of how AI learns from an imperfect world.</p>
-      <div class="hero__actions">
-        <a class="btn btn--light" href="#about">My story &rarr;</a>
-        <a class="btn btn--ghost" href="#contact">Get in touch</a>
-      </div>
+      <p class="hero__lede hero__lede--identity"><strong>I&rsquo;m Azhir Mahmood.</strong> I develop mathematical foundations for AI that recovers the structure of physical systems from noisy, incomplete and indirect observations.</p>
+      <p class="hero__lede hero__lede--sub">I spent three years as the first research hire at PhysicsX, where I started its Large Physics Models. I&rsquo;m now at UCL, working on the mathematics underneath.</p>
+      <nav class="hero__actions" aria-label="Start here">
+        <a class="btn btn--light" href="{{ '/research/' | relative_url }}">Research &rarr;</a>
+        <a class="btn btn--ghost" href="{{ '/industry/' | relative_url }}">Industry</a>
+        <a class="btn btn--ghost" href="{{ '/cv/' | relative_url }}">CV</a>
+        <a class="btn btn--ghost" href="#contact">Contact</a>
+      </nav>
     </div>
 
     <figure id="portrait" class="recon" data-grid="96x120" data-palette="0" data-duration="4800">
@@ -22,13 +29,24 @@
   </div>
 
   <div class="wrap">
-    <div class="hero__record">
-      <span class="hero__record-label">Highlights</span>
-      <span>Founding research team, PhysicsX</span>
-      <span>ICLR 2025</span>
-      <span>Handbook of Numerical Analysis, Elsevier</span>
-      <span>Cited by Sakana AI</span>
-      <span>Speaker, QCon London</span>
-    </div>
+    <dl class="glance" aria-label="At a glance">
+      <div class="glance__item">
+        <dt>Now</dt>
+        <dd><a href="{{ '/research/' | relative_url }}">{{ site.data.cv.now.short }}</a><span>Learning from imperfect data, with Brooks Paige and Martin Benning</span></dd>
+      </div>
+      <div class="glance__item">
+        <dt>2023&ndash;2026</dt>
+        <dd><a href="{{ '/industry/' | relative_url }}">PhysicsX, first research hire</a><span>Led the research that helped secure its first major commercial contract</span></dd>
+      </div>
+      <div class="glance__item">
+        <dt>Published</dt>
+        <dd><a href="{{ '/research/#deep-random-features' | relative_url }}">ICLR 2025</a><span>and a <a href="{{ '/research/#lifted-training' | relative_url }}">Handbook of Numerical Analysis</a> chapter, 2026</span></dd>
+      </div>
+      <div class="glance__item">
+        <dt>Before</dt>
+        <dd><a href="{{ '/about/' | relative_url }}">Cambridge &middot; PulsePal</a><span>Trained in theoretical astrophysics; co-founded a medical-device start-up</span></dd>
+      </div>
+    </dl>
   </div>
 </section>
+<script src="{{ '/assets/js/hero-portrait.js' | relative_url }}" defer></script>

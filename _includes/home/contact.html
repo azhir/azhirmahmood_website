@@ -1,27 +1,30 @@
+{%- comment -%}
+  Homepage: "How I can help" cards and contact links.
+{%- endcomment -%}
 <section id="contact" class="help">
   <div class="wrap">
     <p class="eyebrow eyebrow--sky">Get in touch</p>
     <h2 class="help__title">How I can help</h2>
     <div class="help__cards">
-      <a class="help__card" href="mailto:{{ site.email }}?subject=Technical%20diligence">
+      <a class="help__card" href="{{ '/advisory/' | relative_url }}">
         <span class="help__who">For investors</span>
         <span class="help__head">A technical read on an AI company</span>
-        <span class="help__text">I&rsquo;ve done technical due diligence on AI companies for several investors. I can tell you whether the science holds up, what is genuinely new, and what will be hard.</span>
-        <span class="help__go">Ask about diligence &rarr;</span>
+        <span class="help__text">Whether the science holds up, what is genuinely new, and what will be hard.</span>
+        <span class="help__go">Technical advisory &rarr;</span>
       </a>
       <a class="help__card" href="mailto:{{ site.email }}?subject=Research%20collaboration">
         <span class="help__who">For researchers</span>
         <span class="help__head">Collaborate on learning from imperfect data</span>
-        <span class="help__text">Learning dynamics, inverse problems, optimisation, and learning from noisy, incomplete or indirect observations. I&rsquo;m always glad to compare notes or work together.</span>
+        <span class="help__text">Learning dynamics, inverse problems and optimisation, for noisy, incomplete or indirect observations.</span>
         <span class="help__go">Start a conversation &rarr;</span>
       </a>
-      <a class="help__card" href="mailto:{{ site.email }}?subject=AI%20for%20the%20physical%20world">
+      <a class="help__card" href="mailto:{{ site.email }}?subject=AI%20for%20science%20and%20engineering">
         <span class="help__who">For founders</span>
         <span class="help__head">AI for science and engineering</span>
-        <span class="help__text">Building AI for the physical industries? I helped scale PhysicsX from its stealth stage, and I&rsquo;m happy to talk through the research and what it takes to make it work in the real world.</span>
+        <span class="help__text">Building AI for the physical industries? I&rsquo;m happy to talk through the research and what it takes to make it work in practice.</span>
         <span class="help__go">Get in touch &rarr;</span>
       </a>
     </div>
-    <p class="help__else">Or just say hello: <a href="mailto:{{ site.email }}">Email</a> <a href="{{ site.links.linkedin }}">LinkedIn</a> <a href="{{ site.links.scholar }}">Google Scholar</a> <a href="{{ site.links.x }}">X</a></p>
+    <p class="help__else">Or directly: {% include contact-links.html %}</p>
   </div>
 </section>

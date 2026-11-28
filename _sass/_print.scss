@@ -1,0 +1,26 @@
+// _print.scss: Print styles (the CV prints on one A4 page).
+
+/* ---------- Print (CV in particular) ---------- */
+
+@media print {
+  @page { size: A4; margin: 12mm 15mm; }
+  body { display: block; font-size: 10pt; line-height: 1.45; color: #000; background: #FFFFFF; }
+  .site-header, .site-footer, .skip-link, .cv__actions, .cv__more, .cv__request, .todo, .toc, .help, .hero__actions, .recon, .fig, .cite { display: none !important; }
+  .page-hero, .hero { padding: 0 0 5mm; color: #000; background: none; }
+  .page-hero__title, .hero__title { font-size: 20pt; color: #000; }
+  .page-hero__lede { margin-top: 2mm; font-size: 10.5pt; color: #333; }
+  .eyebrow { color: #555; }
+  .page-body { padding: 0; }
+  .wrap { max-width: none; padding: 0; }
+  a { color: #000 !important; text-decoration: none !important; }
+  .cv { max-width: none; }
+  .cv__bar { padding-bottom: 2mm; }
+  .cv__section { grid-template-columns: 28mm 1fr; gap: 2mm 6mm; padding: 2mm 0; }
+  .cv__item { grid-template-columns: 20mm 1fr; break-inside: avoid; }
+  .cv__item + .cv__item { margin-top: 1.5mm; }
+  .cv__body { font-size: 9.5pt; color: #111; }
+  .cv-page .page-hero__lede { max-width: none; }
+  .cv-page .page-hero { padding-bottom: 3mm; }
+  .cv__footer { margin-top: 3mm; font-size: 9pt; }
+  .cv__note { margin-top: 0.5mm !important; }
+}

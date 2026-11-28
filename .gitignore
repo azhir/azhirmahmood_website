@@ -6,3 +6,6 @@ vendor/
 .bundle/
 Gemfile.lock
 .DS_Store
+# Private notes: never commit (the GitHub repo is public)
+REVIEW.md
+private/

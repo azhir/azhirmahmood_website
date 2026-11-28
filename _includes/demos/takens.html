@@ -1,0 +1,38 @@
+{%- comment -%}
+  Takens delay embedding of a noisy Lorenz signal (explainers page).
+  Markup only; the behaviour lives in assets/js/demos/takens.js, loaded below.
+  Use it on any page with: {% include demos/takens.html %}
+{%- endcomment -%}
+<figure class="fig" data-fig="takens">
+  <div class="fig__head">
+    <p class="fig__kicker">Live &middot; Lorenz system, observed through one noisy coordinate</p>
+    <p class="fig__stat" data-out="stat" aria-live="polite"></p>
+  </div>
+  <div class="fig__panels">
+    <div class="fig__panel">
+      <p class="fig__label">a &middot; all we measure: one coordinate, with noise</p>
+      <canvas class="fig__canvas" data-canvas="signal" role="img" aria-label="A single noisy measurement over time, and its denoised version"></canvas>
+    </div>
+    <div class="fig__panel">
+      <p class="fig__label">b &middot; the hidden system (never seen)</p>
+      <canvas class="fig__canvas" data-canvas="truth" role="img" aria-label="The true three-dimensional Lorenz attractor"></canvas>
+    </div>
+    <div class="fig__panel">
+      <p class="fig__label">c &middot; recovered from (a) alone</p>
+      <canvas class="fig__canvas" data-canvas="embed" role="img" aria-label="The attractor reconstructed by delaying the measured signal against itself"></canvas>
+    </div>
+  </div>
+  <div class="fig__legend">
+    <span><i class="sw sw--orange"></i>noisy measurement</span>
+    <span><i class="sw sw--white"></i>after spectral denoising</span>
+    <span><i class="sw sw--sky"></i>hidden truth</span>
+  </div>
+  <div class="fig__controls">
+    <label class="ctl"><span>measurement noise <b data-out="noise"></b></span><input type="range" min="0" max="0.6" step="0.01" value="0.25" data-in="noise"></label>
+    <label class="ctl"><span>delay &tau; <b data-out="tau"></b></span><input type="range" min="1" max="16" step="1" value="4" data-in="tau"></label>
+    <label class="ctl ctl--check"><input type="checkbox" checked data-in="denoise"><span>spectral denoising</span></label>
+  </div>
+  <figcaption class="fig__caption">Panel (c) plots the signal in (a) against two delayed copies of itself, drawn in its own principal axes. Try: raise the noise with denoising off, then turn it on; set &tau; to 1 to collapse the copy onto a diagonal, or to 16 to fold it.</figcaption>
+</figure>
+<script src="{{ '/assets/js/demo-kit.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/demos/takens.js' | relative_url }}" defer></script>

@@ -1,0 +1,11 @@
+{%- comment -%}
+  A placeholder for information only Azhir can supply.
+  Shown in local preview (jekyll serve / build, JEKYLL_ENV=development) so it is
+  impossible to miss; renders nothing on the live site (GitHub Pages builds
+  with JEKYLL_ENV=production), so an unfilled placeholder never goes public.
+  Usage: {% include todo.html text="What is needed" %}   add block=true for a box.
+{%- endcomment -%}
+{%- if jekyll.environment != "production" -%}
+{%- if include.block -%}<div class="todo todo--block" role="note"><span class="todo__tag">To supply</span> {{ include.text }}</div>
+{%- else -%}<span class="todo" role="note"><span class="todo__tag">To supply</span> {{ include.text }}</span>{%- endif -%}
+{%- endif -%}

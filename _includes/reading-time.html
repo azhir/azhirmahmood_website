@@ -1,0 +1,7 @@
+{%- comment -%}
+  Prints "N min read" for a block of content (about 220 words a minute).
+  Usage: {% include reading-time.html content=post.content %}
+{%- endcomment -%}
+{%- assign rt_words = include.content | strip_html | number_of_words -%}
+{%- assign rt_mins = rt_words | divided_by: 220 | at_least: 1 -%}
+{{ rt_mins }} min read

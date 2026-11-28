@@ -1,100 +1,120 @@
-# azhir.com
+# azhirmahmood.com
 
-A Jekyll site: Markdown posts, MathJax for LaTeX, custom design, ready
-for GitHub Pages with the custom domain `azhir.com` already wired up.
+Personal site of Azhir Mahmood. It's built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages, so pushing to `main` publishes it at azhirmahmood.com.
 
-## 1. Push it to GitHub (5 min)
+## Run it locally
 
 ```bash
-cd azhir-site
-git init
-git add .
-git commit -m "Initial site"
-gh repo create azhir-site --public --source=. --push
-# no gh CLI? create a repo on github.com called azhir-site, then:
-# git remote add origin https://github.com/YOURNAME/azhir-site.git
-# git branch -M main
-# git push -u origin main
+bundle install            # once
+bundle exec jekyll serve  # then open http://localhost:4000
 ```
 
-## 2. Turn on GitHub Pages
+- **After editing `_config.yml`, restart `jekyll serve`.** It doesn't reload that file by itself.
+- **Orange "To supply" boxes are placeholders.** They only appear in local preview; the live site never shows them.
+- **To preview exactly what the live site will show:** run `JEKYLL_ENV=production bundle exec jekyll serve`.
 
-1. On GitHub: repo → **Settings → Pages**
-2. Source: **Deploy from a branch** → branch `main`, folder `/ (root)`
-3. Save. GitHub builds it automatically (Jekyll is native to Pages —
-   no CI config needed). Give it 1–2 minutes.
-4. It'll be live at `https://YOURNAME.github.io/azhir-site/` first.
+## Where things live
 
-## 3. Point azhir.com at it (5–10 min, up to 24h to propagate)
+| To change… | Edit |
+|---|---|
+| Name, description, email, profile links | `_config.yml` |
+| The menu | `_data/nav.yml` |
+| Career facts, talks, service, advisory (used by the CV and homepage) | `_data/cv.yml` |
+| Publications (used by the Research page, homepage and CV) | `_data/publications.yml` |
+| Homepage sections | `_includes/home/*.html`; their order is set in `index.html` |
+| A page's text | The page file: `research.html`, `industry.html`, `about.html`, `advisory.html`, `cv.html`, `ideas.html`, `writing.html` |
+| Colours and fonts | `_sass/_tokens.scss` |
+| Styles for one part of the site | `_sass/_<part>.scss` (all listed in `assets/css/style.scss`) |
+| A live demo | `_includes/demos/<name>.html` (markup) and `assets/js/demos/<name>.js` (behaviour) |
 
-At your domain registrar (wherever you bought azhir.com), add these DNS
-records:
+Every include and layout starts with a short comment saying what it's for and how to use it.
 
-**For the apex domain (azhir.com):**
-```
-A     @     185.199.108.153
-A     @     185.199.109.153
-A     @     185.199.110.153
-A     @     185.199.111.153
-```
+## Common tasks
 
-**For www (optional, recommended — so www.azhir.com also works):**
-```
-CNAME   www   YOURNAME.github.io.
-```
+### Publish a post
 
-Then back in **Settings → Pages → Custom domain**, type `azhir.com` and
-save (this repo already has a `CNAME` file with `azhir.com` in it, so
-GitHub should pick it up automatically — but setting it in the UI once
-confirms it and lets you tick "Enforce HTTPS").
+Create `_posts/YYYY-MM-DD-short-title.md`:
 
-DNS can take anywhere from a few minutes to 24 hours to propagate.
-Check status anytime with:
-```bash
-dig azhir.com +noall +answer
-```
-
-## 4. Writing posts
-
-Drop a new file in `_posts/` named `YYYY-MM-DD-slug.md`:
-
-```markdown
+```yaml
 ---
-title: "Your title"
-date: 2026-09-01
-tags: [math, notes]
+title: "Title"
+description: One sentence for lists and link previews.
+kind: Essay                            # or Explainer
+category: Economics and institutions   # the categories are listed at the top of writing.html
 ---
-
-Inline math: $E = mc^2$
-
-Display math:
-$$ \int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2} $$
 ```
 
-MathJax renders both automatically — no extra setup per post.
+Write the post in Markdown. `$…$` and `$$…$$` render as maths. The first post with `kind: Essay` also switches on the homepage's Writing section.
 
-## 5. Local preview (optional)
+Drafts go in `_drafts/`; preview them with `bundle exec jekyll serve --drafts`.
 
-```bash
-bundle install
-bundle exec jekyll serve
-# → http://localhost:4000
+### Add a publication
+
+Copy an existing entry in `_data/publications.yml`. It then appears on the Research page, the homepage and the CV.
+
+The `contribution:` row stays hidden on the live site until you fill it in. To show a live demo with the paper, add `demo: <name>` (see "Add a live demo" below).
+
+### Add a talk or service item
+
+Add it under `talks:` or `service:` in `_data/cv.yml`. For a talk, add `physicsx: true` if it should also be listed on the Industry page.
+
+### Add a page
+
+Create `my-page.html`:
+
+```html
+---
+layout: page
+title: My page
+eyebrow: Section label
+heading: The big heading.
+lede: One or two sentences.
+description: For search results and link previews.
+---
+<section class="split">
+  <div class="split__label"><h2 class="h3">Heading</h2></div>
+  <div class="split__body prose"><p>Text.</p></div>
+</section>
 ```
 
-## Structure
+If it belongs in the menu, add it to `_data/nav.yml`.
+
+### Add a live demo
+
+1. **Create `_includes/demos/<name>.html`** with the markup. Put `data-fig="<name>"` on the `<figure>`, and copy the two `<script>` tags from the end of an existing demo.
+2. **Create `assets/js/demos/<name>.js`.** Find your figure with `document.querySelector('[data-fig="<name>"]')`. Shared helpers for canvases, random numbers and on-screen detection are on `window.DemoKit`; see the list at the top of `assets/js/demo-kit.js`.
+3. **Use it anywhere** with `{% include demos/<name>.html %}`. The demo loads its own scripts.
+
+### Mark missing information
+
+Use `{% include todo.html text="What is needed" %}`. Add `block=true` for a box instead of an inline note.
+
+## Page building blocks
+
+- **`<section class="split">`** puts a heading on the left and content on the right. Add `split--spaced` to every section after the first.
+- **`<ul class="records">`** lists items such as roles and talks. Each `<li>` has `records__meta`, `records__title` and an optional `records__note`.
+- **`<dl class="facts">`** gives labelled rows, each a `facts__row` containing `<dt>` and `<dd>`. Publications and the research agenda use it.
+- **`class="prose"`** on long text gives it article typography.
+
+## Rules for this site
+
+- **The repository is public.** Anything committed can be read, even if the site never shows it. Private notes go in `private/` or `REVIEW.md`, which git ignores. Keep private facts out of placeholder text and comments too.
+- **Career dates only.** No school or graduation years.
+- **Keep the story simple.** Use short sentences with one new idea each, and cut details that need explaining.
+- **Show, don't tell.** Use results, links and named roles rather than adjectives.
+
+## Folder map
 
 ```
-_config.yml       site settings
-_layouts/         page templates (default, post)
-_includes/         head/header/footer partials
-_posts/           blog posts (Markdown, LaTeX-ready)
-about.md          about page — edit your bio + links here
-assets/css/       the site's design (style.scss)
-CNAME             tells GitHub Pages to serve azhir.com
+_config.yml        site settings and profile links
+_data/             menu (nav.yml), CV facts (cv.yml), publications
+_includes/         page parts: home/, demos/, widgets/, and shared snippets
+_layouts/          default, page, post
+_posts/ _drafts/   writing
+_sass/             styles, one file per part of the site
+assets/css/        style.scss, which imports _sass/
+assets/js/         demo-kit.js, demos/, hero-portrait.js, cite.js
+assets/images/     photos and the social card
+*.html             the pages
+private/           private notes (git-ignored)
 ```
-
-## Customizing
-
-- **Bio / links** → edit `about.md`
-- **Colors / fonts** → edit `assets/css/style.scss` (`:root` block at top)
-- **Site name / tagline** → edit `_config.yml`

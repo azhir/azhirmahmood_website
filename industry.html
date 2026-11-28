@@ -1,0 +1,79 @@
+---
+layout: page
+title: Industry
+eyebrow: Industry &middot; PhysicsX, 2023&ndash;2026
+heading: From research to industrial AI.
+lede: Three years at PhysicsX as its first research hire, from the company&rsquo;s stealth stage through its early growth.
+description: Azhir Mahmood's three years at PhysicsX as its first research hire, taking scientific machine learning from research into commercial engineering work.
+---
+<section class="split">
+  <div class="split__label">
+    <h2 class="h3">The role</h2>
+  </div>
+  <div class="split__body prose">
+    <p><a href="https://www.physicsx.ai/">PhysicsX</a> builds AI for engineering in advanced industries, where models must learn from simulation and measurement data about physical systems. I joined in 2023, before the Series A, as a Research Scientist: the first research hire and the fifteenth employee.</p>
+    <p>I worked across every part of the business, from research and engineering to production, delivery and commercial strategy, with industrial customers including Rio Tinto. The company has since <a href="https://tech.eu/2026/06/08/physicsx-raises-300m-at-24bn-valuation/">raised $300m at a $2.4bn valuation</a>.</p>
+  </div>
+</section>
+
+<section class="split split--spaced">
+  <div class="split__label">
+    <h2 class="h3">What I built</h2>
+  </div>
+  <div class="split__body">
+    <ul class="records">
+      <li>
+        <p class="records__meta">Large Physics Models</p>
+        <p class="records__title">Started and initially led the company&rsquo;s <a href="https://airplane.physicsx.ai/">Large Physics Models</a>, scaling my PhD work on neural operators and geometric deep learning into foundation models for engineering simulation.</p>
+        <p class="records__note">I built the infrastructure around them and trained the team; the first applications were in fluid dynamics.</p>
+      </li>
+      <li>
+        <p class="records__meta">Data strategy</p>
+        <p class="records__title">Started and ran the company&rsquo;s data strategy for training foundation models, benchmarking and research.</p>
+      </li>
+      <li>
+        <p class="records__meta">Commercial research</p>
+        <p class="records__title">Led the research that helped secure the company&rsquo;s first major commercial contract.</p>
+        <p class="records__note">I wrote the neural-operator code, which reached state-of-the-art results in a detailed comparison of methods that I ran, and presented the research to clients.</p>
+      </li>
+      <li>
+        <p class="records__meta">Inverse problems and theory</p>
+        <p class="records__title">Brought inverse-problems theory and optimisation, where my research began, into the company&rsquo;s work.</p>
+      </li>
+      <li>
+        <p class="records__meta">A bridge to academic research</p>
+        <p class="records__title">Started and ran the company&rsquo;s invited speaker series, and was its link to academic and frontier AI research.</p>
+        <p class="records__note">My <a href="{{ '/research/#deep-random-features' | relative_url }}">ICLR 2025 paper</a> lists PhysicsX alongside UCL as an affiliation.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="split split--spaced">
+  <div class="split__label">
+    <h2 class="h3">Why I went back to research</h2>
+  </div>
+  <div class="split__body prose">
+    <p>Most of what I built at PhysicsX was proprietary, so it could not become published research. Three years there also showed me what modern deep learning can and can&rsquo;t do on real engineering problems, where data is noisy, incomplete and often indirect. I returned to UCL to pursue the more fundamental questions underneath, in the open: how models learn, and how they can learn reliably from imperfect data. That is now the <a href="{{ '/research/#inference' | relative_url }}">first direction of my research</a>.</p>
+  </div>
+</section>
+
+<section class="split split--spaced">
+  <div class="split__label">
+    <h2 class="h3">Speaking</h2>
+  </div>
+  <div class="split__body">
+    <figure class="photo">
+      <img src="{{ '/assets/images/qcon-london-2024-800.jpg' | relative_url }}" srcset="{{ '/assets/images/qcon-london-2024-800.jpg' | relative_url }} 800w, {{ '/assets/images/qcon-london-2024-1400.jpg' | relative_url }} 1400w" sizes="(max-width: 900px) 92vw, 730px" decoding="async" alt="Azhir Mahmood speaking on stage at QCon London 2024" width="1800" height="1200" loading="lazy">
+      <figcaption>Speaking at QCon London, 2024.</figcaption>
+    </figure>
+    <ul class="records">
+      {%- for t in site.data.cv.talks %}{% if t.physicsx %}
+      <li>
+        <p class="records__meta">{{ t.kind }} &middot; {{ t.venue }} &middot; {{ t.when }}</p>
+        <p class="records__title">{% if t.url %}<a href="{{ t.url }}">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}</p>
+      </li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </div>
+</section>

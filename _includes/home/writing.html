@@ -1,29 +1,23 @@
+{%- comment -%}
+  Homepage: latest writing. Hidden until the first post with `kind: Essay` exists.
+{%- endcomment -%}
+{%- assign essays = site.posts | where: "kind", "Essay" -%}
+{%- if essays.size > 0 -%}
 <section id="writing" class="section section--tint">
   <div class="wrap split">
     <div class="split__label">
       <p class="eyebrow">Writing</p>
       <h2 class="h2">Notes from the edge</h2>
-      <p class="split__note">Interactive explainers on the mathematics of learning, and essays on how technology, economies and institutions behave as systems.</p>
+      <p class="split__note">Explainers on the mathematics of learning, and essays on how technology, economies and institutions behave as systems.</p>
     </div>
     <div class="split__body">
       <div class="post-list">
-        <a class="post-row" href="{{ '/ideas/' | relative_url }}">
-          <span class="post-row__meta">Interactive &middot; Nov 2026</span>
-          <span class="post-row__body">
-            <span class="post-row__title">Three ideas behind my research</span>
-            <span class="post-row__text">A hidden attractor recovered from one noisy signal, the same constant in three different systems, and a physical law discovered from data. Run them, and break them.</span>
-            <span class="post-row__more">Explore &rarr;</span>
-          </span>
-        </a>
-        {% for post in site.posts limit: 2 %}
+        {% for post in site.posts limit: 3 %}
           {% include post-row.html post=post %}
         {% endfor %}
       </div>
-      {% assign essays = site.posts | where: "kind", "Essay" %}
-      {% if essays.size == 0 %}
-      <p class="muted-note">Coming next: essays on how asymmetries of information and power shape societies, how technology reshapes economies, and how to think about representation learning.</p>
-      {% endif %}
       <p class="more-link"><a href="{{ '/writing/' | relative_url }}">All writing &rarr;</a></p>
     </div>
   </div>
 </section>
+{%- endif -%}

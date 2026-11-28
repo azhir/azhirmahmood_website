@@ -1,0 +1,21 @@
+# Main menu, in order. To add a page to the menu, add an entry here.
+#   title: the link text
+#   url:   the page's address (match its permalink, with the trailing slash)
+#   posts: true  -> also highlighted when reading a blog post
+#   cta:   true  -> styled as the call-to-action link at the end
+- title: Research
+  url: /research/
+- title: Industry
+  url: /industry/
+- title: Explainers
+  url: /ideas/
+- title: Writing
+  url: /writing/
+  posts: true
+- title: About
+  url: /about/
+- title: CV
+  url: /cv/
+- title: Contact
+  url: /#contact
+  cta: true

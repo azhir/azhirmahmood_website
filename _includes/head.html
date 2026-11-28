@@ -1,3 +1,9 @@
+{%- comment -%}
+  Everything inside <head>: title, SEO and social tags (jekyll-seo-tag), fonts,
+  the stylesheet, and two optional extras controlled from a page's front matter:
+    math: true           loads MathJax (posts load it automatically)
+    person_schema: true  adds structured data about Azhir (homepage only)
+{%- endcomment -%}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }} · {{ site.tagline }}{% endif %}</title>
@@ -9,6 +15,26 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
+{% if page.person_schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "{{ site.author.name }}",
+  "url": "{{ site.url }}",
+  "image": "{{ '/assets/images/azhir-mahmood.jpg' | absolute_url }}",
+  "jobTitle": "Researcher",
+  "description": {{ site.description | jsonify }},
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "University College London" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "University of Cambridge" },
+    { "@type": "Organization", "name": "PhysicsX" }
+  ],
+  "knowsAbout": ["Applied mathematics", "Machine learning", "Inverse problems", "Optimisation", "Scientific machine learning", "Operator learning"],
+  "sameAs": [{% assign first = true %}{% for l in site.links %}{% if l[1] != "" %}{% unless first %}, {% endunless %}"{{ l[1] }}"{% assign first = false %}{% endif %}{% endfor %}]
+}
+</script>
+{% endif %}
 {% if page.layout == 'post' or page.math %}
 <script>
   window.MathJax = {

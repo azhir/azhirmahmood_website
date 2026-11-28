@@ -1,6 +1,18 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  Standard page: a dark hero, then the page content.
+  Front matter it uses:
+    title        browser tab and menu title
+    eyebrow      small label above the heading
+    heading      the big heading (defaults to title)
+    lede         one or two sentences under the heading
+    description  search and social preview text
+    portrait     optional photo beside the heading (portrait_small: a 600px copy)
+    math: true   load MathJax for equations
+    body_class   optional class on <body> (the CV uses cv-page for print styles)
+{%- endcomment -%}
 <section class="page-hero">
   <div class="wrap{% if page.portrait %} page-hero__grid{% endif %}">
     <div class="page-hero__text">

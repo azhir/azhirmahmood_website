@@ -4,6 +4,7 @@ description: >-
     Why it matters how fast a network’s output can change, and how that
     bounds the effect of perturbed or corrupted inputs.
 kind: Explainer
+category: Mathematics and AI
 date: 2026-09-01
 
 abstract: >

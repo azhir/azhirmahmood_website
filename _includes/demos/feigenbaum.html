@@ -1,0 +1,37 @@
+{%- comment -%}
+  Feigenbaum universality across three maps (explainers page).
+  Markup only; the behaviour lives in assets/js/demos/feigenbaum.js, loaded below.
+  Use it on any page with: {% include demos/feigenbaum.html %}
+{%- endcomment -%}
+<figure class="fig" data-fig="feigenbaum">
+  <div class="fig__head">
+    <p class="fig__kicker">Live &middot; three maps, one constant</p>
+    <p class="fig__stat" data-out="stat" aria-live="polite"></p>
+  </div>
+  <div class="fig__panels">
+    <div class="fig__panel fig__panel--wide">
+      <p class="fig__label">a &middot; the route to chaos: long-run states as the parameter grows</p>
+      <canvas class="fig__canvas" data-canvas="bif" role="img" aria-label="Bifurcation diagram showing the period-doubling cascade into chaos"></canvas>
+    </div>
+    <div class="fig__panel">
+      <p class="fig__label">b &middot; ratio of successive doubling gaps</p>
+      <canvas class="fig__canvas" data-canvas="delta" role="img" aria-label="The ratio of successive period-doubling intervals for three maps, all converging to 4.6692"></canvas>
+    </div>
+  </div>
+  <div class="fig__legend">
+    <span><i class="sw sw--sky"></i>logistic map (population growth)</span>
+    <span><i class="sw sw--orange"></i>sine map</span>
+    <span><i class="sw sw--green"></i>Ricker map (fish stocks)</span>
+  </div>
+  <div class="fig__controls">
+    <div class="seg" role="group" aria-label="System shown in panel a">
+      <button type="button" data-map="logistic" aria-pressed="true">Logistic</button>
+      <button type="button" data-map="sine" aria-pressed="false">Sine</button>
+      <button type="button" data-map="ricker" aria-pressed="false">Ricker</button>
+    </div>
+    <label class="ctl"><span>zoom into the cascade <b data-out="zoom"></b></span><input type="range" min="0" max="3" step="1" value="0" data-in="zoom"></label>
+  </div>
+  <figcaption class="fig__caption">Panel (a) shows where each map settles in the long run as its parameter grows. Panel (b) shows the ratio of successive gaps between period doublings, computed in your browser for all three maps. Try: switch maps, then zoom; each zoom rescales by &delta; horizontally and &alpha; vertically, and the same picture returns.</figcaption>
+</figure>
+<script src="{{ '/assets/js/demo-kit.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/demos/feigenbaum.js' | relative_url }}" defer></script>

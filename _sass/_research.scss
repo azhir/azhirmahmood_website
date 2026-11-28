@@ -1,0 +1,214 @@
+// _research.scss: Research and explainers: agenda directions, formulations, label/content rows, publications, citations, contents and tags.
+
+/* ---------- Research directions (Research page) and explainers ---------- */
+
+.direction,
+.explainer {
+  margin-top: clamp(56px, 6vw, 88px);
+  padding-top: 28px;
+  border-top: 1px solid var(--ink);
+}
+.direction__head,
+.explainer__head { max-width: 50rem; }
+.direction__num {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.86rem;
+  color: var(--ink-3);
+}
+.direction__title,
+.explainer__title {
+  margin: 12px 0 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.direction__q,
+.explainer__lede { margin: 14px 0 0; font-size: 1.1rem; line-height: 1.6; color: var(--ink-2); }
+
+.explainer__kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-3);
+}
+.explainer .fig { margin: 28px 0; }
+
+.formulation {
+  margin: 28px 0;
+  padding: clamp(18px, 2.4vw, 28px);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+  background: var(--paper-2);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+.formulation p { max-width: 52rem; margin: 0 0 0.8em; }
+.formulation p:last-child { margin-bottom: 0; }
+
+/* Label / content rows: publications, agenda, explainers, industry */
+.facts { margin: 0; border-top: 1px solid var(--line-2); }
+.facts__row {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 6px 28px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line-2);
+}
+.facts dt {
+  padding-top: 4px;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.facts dd { min-width: 0; margin: 0; font-size: 0.96rem; line-height: 1.65; color: var(--ink-2); }
+.facts dd p, .facts dd ul { margin: 0 0 0.6em; }
+.facts dd > :last-child { margin-bottom: 0; }
+.facts dd ul { padding-left: 1.1em; }
+.facts dd li { margin: 0.25em 0; }
+.facts dd b { font-weight: 600; color: var(--ink); }
+.facts dd mjx-container[display="true"] { margin: 0.8em 0 !important; overflow-x: auto; overflow-y: hidden; }
+.facts__row--mine dt { color: var(--accent); }.pub .facts__row { grid-template-columns: 9rem minmax(0, 1fr); gap: 6px 24px; }
+@media (max-width: 640px) { .facts__row { grid-template-columns: 1fr; } }
+
+.refs { padding-left: 0 !important; list-style: none; }
+.refs li { margin: 0 0 0.5em; font-size: 0.9rem; }
+.source {
+  margin-top: 10px !important;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--ink-3);
+}
+
+/* ---------- Publication entries ---------- */
+
+.pubs { border-top: 1px solid var(--ink); }
+.pub { padding: 26px 0 34px; border-bottom: 1px solid var(--line-2); }
+.pub p { margin: 0; }
+.pub__meta {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+}
+.pub .pub__title {
+  margin-top: 8px;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.36rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.pub__title a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-soft);
+  text-underline-offset: 4px;
+}
+.pub__title a:hover { color: var(--accent); }
+.pub .pub__authors { margin-top: 8px; font-size: 0.95rem; color: var(--ink-2); }
+.pub__me { font-weight: 600; color: var(--ink); border-bottom: 2px solid var(--accent-soft); }
+.pub .pub__venue { margin-top: 2px; font-size: 0.9rem; font-style: italic; color: var(--ink-3); }
+.pub .pub__links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 6px; }
+.pub__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-weight: 600;
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+.pub .fig--pub { margin: 16px 0 24px; }
+
+.cite { margin-top: 12px; }
+.cite summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+.cite__body { position: relative; }
+.cite pre {
+  margin: 4px 0 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.cite__copy {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  height: 32px;
+  padding: 0 12px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.76rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line-2);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.cite__copy[hidden] { display: none; }
+
+/* ---------- Explainers contents ---------- */
+
+.contents { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.contents a {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 20px;
+  padding: 16px 0;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-2);
+}
+.contents__title { font-family: var(--display); font-weight: 500; font-size: 1.1rem; line-height: 1.35; }
+.contents__meta { grid-column: 2; font-size: 0.86rem; color: var(--ink-3); }
+.contents a:hover .contents__title { color: var(--accent); }
+@media (max-width: 520px) {
+  .contents a { grid-template-columns: 1fr; }
+  .contents__meta { grid-column: 1; }
+}
+
+.tag {
+  justify-self: start;
+  display: inline-block;
+  padding: 2px 7px;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-2);
+  background: var(--paper-2);
+  border: 1px solid var(--line-2);
+  border-radius: 3px;
+}
+.tag--mine { color: #FFFFFF; background: var(--accent); border-color: var(--accent); }

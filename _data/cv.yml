@@ -1,0 +1,92 @@
+# ---------------------------------------------------------------------------
+# Single source of truth for career facts. Rendered on the homepage, the
+# Research and Industry pages and the CV, so a date or role only ever changes
+# here.
+#
+# Rules kept deliberately:
+# - No years for Cambridge or Entrepreneur First (they would date the early
+#   career). Career dates from 2021 onwards are fine.
+# - Never describe the PhD as awarded.
+# - Fields marked "todo" render as a visible placeholder in local preview only
+#   (jekyll serve) and are hidden on the live site.
+# ---------------------------------------------------------------------------
+
+now:
+  role: Researcher
+  org: University College London
+  short: Researcher, UCL
+  supervisors: Brooks Paige and Martin Benning
+
+experience:
+  - when: 2026–present
+    title: Researcher
+    org: University College London
+    summary: The mathematics of learning from imperfect data, with Brooks Paige and Martin Benning.
+  - when: "2023–2026"
+    title: Research Scientist
+    org: PhysicsX
+    org_url: /industry/
+    summary: First research hire. Started and initially led its Large Physics Models, ran its data strategy for training foundation models, and led the research behind its first major commercial contract.
+  - when: "2021"
+    title: Strategy and Machine Learning Consultant
+    org: Directed Systems
+    summary: Surgical decision-support start-up. Rebuilt its scientific story for investors and its clinical data pipeline.
+  - title: Co-founder and CEO
+    org: PulsePal
+    summary: Medical-device start-up funded by Entrepreneur First. Hospital contracts and approval for clinical trials.
+
+# The detailed version of all of this lives in private/full-cv.md (not committed).
+education:
+  - when: 2022–present
+    title: PhD (in progress)
+    org: University College London
+  - when: 2021–2022
+    title: MRes, Machine Learning and Medical Imaging
+    org: University College London
+  - title: BA, Natural Sciences (Theoretical Astrophysics)
+    org: University of Cambridge
+
+talks:
+  - when: "2024"
+    kind: Speaker
+    venue: QCon London
+    title: LLM and Generative AI for Sensitive Data
+    url: https://qconlondon.com/speakers/azhirmahmood
+    physicsx: true   # given while at PhysicsX; shown on the Industry page
+  - when: "2023"
+    kind: Invited talk
+    venue: Moody’s RMS   # before PhysicsX (UCL research)
+    title: Operator learning and its applications to weather systems
+
+service:
+  - when: "2023"
+    kind: Reviewer
+    title: ICLR 2023 Workshop on Physics for Machine Learning
+    url: https://physics4ml.github.io/committee
+  - when: 2021–22
+    kind: Co-organiser
+    title: DeepMind/ELLIS CSML seminar series, UCL
+    url: https://antoninschrab.github.io/blog-csml-2021-2022/
+    note: Including speakers from Max Welling’s group.
+
+advisory:
+  - kind: Technical due diligence
+    title: AI companies for several investors
+    including: Inside Out
+    including_note: an impact-focused investment collective
+    url: https://www.liveio.global/
+    # Never name the companies assessed or any deal details.
+
+groups:
+  - kind: UCL
+    title: Brooks Paige
+    group: SOFAIR
+    group_url: https://www.sofair.uk/
+  - kind: UCL
+    title: Martin Benning
+    group: UCL Centre for Inverse Problems
+    group_url: https://www.ucl.ac.uk/engineering/computer-science/research/research-groups-and-centres/ucl-centre-inverse-problems
+  - kind: University of Cambridge
+    title: Cambridge Image Analysis
+    group: DAMTP
+    group_url: https://www.damtp.cam.ac.uk/research/cia/cambridge-image-analysis

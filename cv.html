@@ -1,0 +1,106 @@
+---
+layout: page
+title: CV
+eyebrow: CV &middot; public summary
+heading: Azhir Mahmood
+lede: Applied mathematician and AI researcher, University College London. Previously Research Scientist at PhysicsX, its first research hire.
+description: One-page CV summary for Azhir Mahmood, AI researcher at UCL and previously the first research hire at PhysicsX. Full CV available on request.
+body_class: cv-page
+---
+{%- assign cv = site.data.cv -%}
+{%- capture request_href -%}mailto:{{ site.email }}?subject=Full%20CV%20request&body=Hi%20Azhir%2C%0D%0A%0D%0ACould%20you%20send%20me%20your%20full%20CV%3F%0D%0A%0D%0AA%20line%20on%20who%20I%20am%20and%20what%20it%E2%80%99s%20for%3A%20%0D%0A%0D%0AThanks%2C{%- endcapture -%}
+<div class="cv">
+  <div class="cv__bar">
+    <p class="cv__contact">
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a href="{{ site.url }}">azhirmahmood.com</a>
+      {% if site.links.linkedin != "" %}<a href="{{ site.links.linkedin }}">LinkedIn</a>{% endif %}
+      {% if site.links.scholar != "" %}<a href="{{ site.links.scholar }}">Google Scholar</a>{% endif %}
+      {% if site.links.github != "" %}<a href="{{ site.links.github }}">GitHub</a>{% endif %}
+      {% if site.links.orcid != "" %}<a href="{{ site.links.orcid }}">ORCID</a>{% endif %}
+    </p>
+    <div class="cv__request">
+      <p>This is a short public summary that prints on one page. My full CV is available on request.</p>
+      <p class="cv__actions">
+        <a class="btn-line btn-line--solid" href="{{ request_href }}">Request my full CV &rarr;</a>
+        <button type="button" class="btn-line" onclick="window.print()">Print this summary</button>
+      </p>
+    </div>
+    {% if site.links.orcid == "" %}{% include todo.html block=true text="Your ORCID iD (set links.orcid in _config.yml)." %}{% endif %}
+  </div>
+
+  <section class="cv__section">
+    <h2 class="cv__h">Profile</h2>
+    <div class="cv__body">
+      <p>Applied mathematician and AI researcher working on how AI can recover the structure of physical systems from noisy, incomplete and indirect observations. Previously three years at PhysicsX as its first research hire; now at UCL, working with {{ cv.now.supervisors }}.</p>
+    </div>
+  </section>
+
+  <section class="cv__section">
+    <h2 class="cv__h">Experience</h2>
+    <div class="cv__body">
+      {%- for e in cv.experience %}
+      <div class="cv__item">
+        <p class="cv__when">{{ e.when }}</p>
+        <div>
+          <p class="cv__what"><strong>{{ e.title }}</strong>, {% if e.org_url %}<a href="{{ e.org_url | relative_url }}">{{ e.org }}</a>{% else %}{{ e.org }}{% endif %}</p>
+          <p class="cv__note">{{ e.summary }}</p>
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="cv__section">
+    <h2 class="cv__h">Education</h2>
+    <div class="cv__body">
+      {%- for e in cv.education %}
+      <div class="cv__item">
+        <p class="cv__when">{{ e.when }}</p>
+        <p class="cv__what"><strong>{{ e.title }}</strong>, {{ e.org }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="cv__section">
+    <h2 class="cv__h">Publications</h2>
+    <div class="cv__body">
+      {%- for p in site.data.publications %}
+      <div class="cv__item">
+        <p class="cv__when">{{ p.year }}</p>
+        <p class="cv__what"><a href="{{ p.url }}">{{ p.title }}</a>. {% for a in p.authors %}{% assign surname = a | split: " " | last %}{% if a == site.author.name %}<strong>{{ surname }}</strong>{% else %}{{ surname }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}. {% assign y = p.year | append: "" %}<em>{{ p.venue_short | remove: y | remove: "," | strip }}</em>.</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="cv__section">
+    <h2 class="cv__h">Talks and service</h2>
+    <div class="cv__body">
+      {%- for t in cv.talks %}
+      <div class="cv__item">
+        <p class="cv__when">{{ t.when }}</p>
+        <p class="cv__what">{{ t.kind }}, {{ t.venue }}</p>
+      </div>
+      {%- endfor %}
+      {%- for s in cv.service %}
+      <div class="cv__item">
+        <p class="cv__when">{{ s.when }}</p>
+        <p class="cv__what">{{ s.kind }}, {% if s.url %}<a href="{{ s.url }}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="cv__section">
+    <h2 class="cv__h">Advisory</h2>
+    <div class="cv__body">
+      {%- for a in cv.advisory %}
+      <p class="cv__what">{{ a.kind }} on {{ a.title }}, including <a href="{{ a.url }}">{{ a.including }}</a>. <a class="cv__more" href="{{ '/advisory/' | relative_url }}">More</a></p>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <p class="cv__footer">Full CV available on request: <a href="{{ request_href }}">{{ site.email }}</a></p>
+</div>

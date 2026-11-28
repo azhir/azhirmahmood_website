@@ -1,0 +1,202 @@
+// _layout.scss: Site chrome: header, footer, page heroes, photos, post byline.
+
+/* ---------- Header ---------- */
+
+.site-header {
+  background: var(--night);
+  border-bottom: 1px solid var(--night-line);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 32px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.site-header__name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  color: var(--on-night);
+  text-decoration: none;
+}
+.site-header__name:hover { color: var(--on-night); opacity: 0.85; }
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+  font-size: 0.82rem;
+  color: var(--on-night-2);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.site-nav a:hover { color: var(--on-night); }
+.site-nav a[aria-current="page"] { color: var(--on-night); }
+.site-nav .site-nav__cta { color: var(--sky); font-weight: 600; }
+.site-nav .site-nav__cta:hover { color: var(--on-night); }
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--night);
+  border-top: 1px solid var(--night-line);
+  color: var(--on-night-3);
+  font-size: 0.8rem;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.site-footer__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--on-night-3);
+  text-decoration: none;
+}
+.site-footer__nav a:hover { color: var(--on-night); }
+
+/* ---------- Page hero (inner pages and posts) ---------- */
+
+.page-hero {
+  background: var(--night);
+  color: var(--on-night);
+  padding: clamp(56px, 7vw, 104px) 0 clamp(48px, 6vw, 80px);
+}
+
+.page-hero__title {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(2.3rem, 5vw, 3.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--on-night);
+}
+
+.page-hero__title--post {
+  max-width: none;
+  font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+  line-height: 1.1;
+}
+
+.page-hero__lede {
+  margin: 24px 0 0;
+  max-width: 44rem;
+  font-size: 1.14rem;
+  line-height: 1.66;
+  color: var(--on-night-2);
+}
+
+.page-body {
+  padding: clamp(56px, 7vw, 104px) 0 clamp(72px, 8vw, 120px);
+}
+
+/* ---------- Photos ---------- */
+
+.page-hero__grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px 64px;
+}
+
+.page-hero__text { flex: 1 1 480px; min-width: 0; }
+
+.page-hero__portrait {
+  flex: 0 1 300px;
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 22%;
+  border-radius: 6px;
+  background: var(--night-2);
+}
+
+.photo { margin: 0 0 28px; }
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: var(--paper-2);
+}
+
+.photo figcaption {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+/* ---------- Post byline ---------- */
+
+.byline {
+  margin-top: clamp(56px, 6vw, 80px);
+  padding-top: 24px;
+  border-top: 1px solid var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.byline p { margin: 0; }
+.byline strong { color: var(--ink); font-weight: 600; }
+
+.byline__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin-top: 10px !important;
+}
+
+.byline__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+/* ---------- Header on small screens ---------- */
+
+@media (max-width: 720px) {
+  .site-header__inner { padding-top: 6px; padding-bottom: 6px; }
+  .site-nav { width: 100%; gap: 0 18px; }
+}

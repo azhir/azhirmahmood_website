@@ -1,9 +1,10 @@
 title: Azhir Mahmood
 tagline: Mathematics for AI that learns from an imperfect world
 description: >-
-  Azhir Mahmood is an applied mathematician and AI researcher at UCL,
-  previously on the founding research team at PhysicsX, working on how AI
-  learns from noisy, incomplete and indirect data.
+  Azhir Mahmood is an applied mathematician and AI researcher at UCL developing mathematical
+  foundations for AI that recovers the structure of physical systems from
+  noisy, incomplete and indirect observations. Previously the first research
+  hire at PhysicsX.
 url: "https://azhirmahmood.com"
 baseurl: ""
 lang: en_GB
@@ -12,12 +13,17 @@ author:
   name: Azhir Mahmood
   url: "https://azhirmahmood.com/about/"
 
-# Contact links, used in the footer, the homepage and post bylines.
-email: azhir.mahmood.21@ucl.ac.uk
+# Contact links, used in the header, footer, homepage, CV and post bylines.
+# Leave a value empty ("") to hide that link everywhere.
+email: azhir.mahmood.21@ucl.ac.uk   # TO UPDATE: hello@azhirmahmood.com once set up
 links:
   linkedin: "https://www.linkedin.com/in/azhir/"
   scholar: "https://scholar.google.com/citations?user=W9bB1oQAAAAJ&hl=en"
+  github: "https://github.com/azhir"
   x: "https://x.com/azhir_io"
+
+# Source code for the interactive explainers (the site's own repository).
+source_url: "https://github.com/azhir/azhirmahmood_website/blob/main"
 
 # jekyll-seo-tag: Twitter/X cards and structured data
 twitter:
@@ -29,6 +35,7 @@ social:
     - "https://www.linkedin.com/in/azhir/"
     - "https://scholar.google.com/citations?user=W9bB1oQAAAAJ"
     - "https://x.com/azhir_io"
+    - "https://github.com/azhir"
 
 markdown: kramdown
 kramdown:
@@ -60,6 +67,8 @@ sass:
   style: compressed
 
 exclude:
+  - REVIEW.md
+  - private
   - Gemfile
   - Gemfile.lock
   - README.md

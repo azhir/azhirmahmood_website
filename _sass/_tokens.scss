@@ -1,0 +1,24 @@
+// _tokens.scss: Design tokens: colours, fonts and spacing. Change the palette here.
+
+:root {
+  --accent: #2456D6;
+  --accent-soft: #B4C6EE;
+  --ink: #0B1524;
+  --ink-2: #3A465A;
+  --ink-3: #55627A;
+  --line: #E3E8EE;
+  --line-2: #DCE3EA;
+  --paper: #FFFFFF;
+  --paper-2: #F6F3EE;
+  --night: #070D16;
+  --night-2: #0A1320;
+  --night-line: #16222F;
+  --sky: #7FB2FF;
+  --on-night: #F3F6FA;
+  --on-night-2: #A9B6C4;
+  --on-night-3: #8D9BAD;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --gutter: clamp(20px, 4vw, 48px);
+}

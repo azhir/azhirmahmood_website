@@ -1,0 +1,125 @@
+# ---------------------------------------------------------------------------
+# Publications. Rendered on the Research page (full entries), the CV (compact)
+# and the homepage (selected work).
+#
+# Text fields accept Markdown. "problem", "approach", "results" and
+# "limitations" paraphrase or quote the papers themselves; numbers are copied
+# from the papers' tables. "contribution" must come from Azhir, never inferred
+# from author order: while it is empty, a placeholder shows in local preview
+# and the field is hidden on the live site.
+# ---------------------------------------------------------------------------
+
+- id: deep-random-features
+  title: Deep Random Features for Scalable Interpolation of Spatiotemporal Data
+  authors: [Weibin Chen, Azhir Mahmood, Michel Tsamados, So Takao]
+  venue: International Conference on Learning Representations (ICLR)
+  venue_short: ICLR 2025
+  kind: Conference paper, main track
+  year: 2025
+  url: https://proceedings.iclr.cc/paper_files/paper/2025/hash/7f63032459a9b644f91373e71b456457-Abstract-Conference.html
+  links:
+    - label: Paper
+      url: https://proceedings.iclr.cc/paper_files/paper/2025/hash/7f63032459a9b644f91373e71b456457-Abstract-Conference.html
+    - label: PDF
+      url: https://proceedings.iclr.cc/paper_files/paper/2025/file/7f63032459a9b644f91373e71b456457-Paper-Conference.pdf
+    - label: Code
+      url: https://github.com/totony4real/DeepRandomFeatures
+  demo: globe
+  summary: Deep networks with the inductive bias of Gaussian processes, filling the gaps between satellite tracks across millions of measurements, with calibrated uncertainty.
+  problem: >-
+    Satellites observe the Earth’s surface along narrow tracks, so fields such
+    as sea ice and sea level must be interpolated from sparse data that now
+    runs to millions of points. Gaussian processes give calibrated uncertainty
+    but scale poorly, and their usual approximations limit expressivity; deep
+    Gaussian processes are more flexible but hard to train.
+  approach: >-
+    Build deep networks whose layers are random-feature expansions of
+    stationary kernels ([Rahimi & Recht,
+    2007](https://papers.nips.cc/paper/2007/hash/013a006f03dbc5392effeb8f18fda755-Abstract.html)):
+    each layer carries a Gaussian process’s inductive bias, and the whole
+    model trains with mini-batches. On the sphere this gives a new
+    architecture with Gegenbauer polynomial activations. Uncertainty comes
+    from deep ensembles.
+  results: >-
+    On a synthetic Arctic benchmark (1.16 million points), a four-layer
+    ensemble was among the most accurate and best-calibrated models (CRPS
+    0.046, against 0.045 for the GPSat local-expert model and 0.058 for a deep
+    GP), and took two to three times less time to train and tune than either.
+    On global sea-level anomaly (8.1 million points), the spherical model
+    resolved fine structure, such as the Antarctic Circumpolar Current, that a
+    spherical sparse GP missed.
+  limitations: >-
+    As the paper notes, kernel hyperparameters are hard to tune in the deep
+    setting, and some experiments needed a hand-tuned regularisation weight.
+  contribution: ""
+  contribution_todo: Your individual contribution (e.g. which ideas, derivations, experiments or code were yours), in your words. Do not infer it from author order.
+  open_todo: One or two open questions this paper leaves that you are pursuing, if any.
+  bibtex: |
+    @inproceedings{ICLR2025_7f630324,
+     author = {Chen, Weibin and Mahmood, Azhir and Tsamados, Michel and Takao, So},
+     booktitle = {International Conference on Learning Representations},
+     editor = {Y. Yue and A. Garg and N. Peng and F. Sha and R. Yu},
+     pages = {51032--51062},
+     title = {Deep Random Features for Scalable Interpolation of Spatiotemporal Data},
+     url = {https://proceedings.iclr.cc/paper_files/paper/2025/file/7f63032459a9b644f91373e71b456457-Paper-Conference.pdf},
+     volume = {2025},
+     year = {2025}
+    }
+
+- id: lifted-training
+  title: A Unified Framework for Lifted Training and Inversion Approaches
+  authors: [Xiaoyu Wang, Alexandra Valavanis, Azhir Mahmood, Andreas Mang, Martin Benning, Audrey Repetti]
+  venue: "Handbook of Numerical Analysis, Machine Learning Solutions for Inverse Problems: Part B (Elsevier)"
+  venue_short: Handbook of Numerical Analysis, 2026
+  kind: Book chapter (Chapter 9, pp. 425–485), free to read
+  year: 2026
+  url: https://doi.org/10.1016/bs.hna.2026.03.001
+  links:
+    - label: Chapter
+      url: https://doi.org/10.1016/bs.hna.2026.03.001
+    - label: arXiv
+      url: https://arxiv.org/abs/2510.09796
+    - label: Code
+      url: https://github.com/model-based-and-data-driven-inversion/unified-framework-for-lifted-inversion
+  demo: lifted
+  summary: Training deep networks as one constrained optimisation problem instead of a chain of back-propagated gradients, with applications to inverse problems.
+  problem: >-
+    Back-propagation trains a network through a nested chain of layers, which
+    brings vanishing and exploding gradients, trouble with non-smooth
+    activations, and inherently sequential computation. These limits bite
+    hardest in inverse problems, where networks are unrolled from iterative
+    solvers and often need to be inverted stably.
+  approach: >-
+    Give each layer’s output its own variable, coupled to the next layer by a
+    penalty instead of by composition, so training becomes one
+    higher-dimensional constrained problem that convex analysis can handle.
+    The chapter unifies three such methods (the Method of Auxiliary
+    Coordinates, Fenchel lifted networks and lifted Bregman training), covers
+    how to optimise them, and extends them to training unrolled networks and
+    inverting pre-trained ones.
+  results: >-
+    On MNIST denoising, deblurring and inpainting, lifted Bregman training
+    recovered recognisable digits at a regularisation strength where
+    conventional training with Adam failed to learn meaningful
+    reconstructions, and it generalised better to held-out images.
+  limitations: >-
+    As the chapter notes, a full convergence theory for the joint, non-convex
+    multi-layer problem is still open, and scaling to large architectures
+    remains to be shown.
+  reception: >-
+    [Cited by work from Sakana AI](https://scholar.google.com/scholar?cites=9699685467433514553&as_sdt=2005&sciodt=0,5&hl=en).
+  contribution: ""
+  contribution_todo: Your individual contribution to the chapter (e.g. sections, methods, experiments or code), in your words. Do not infer it from author order.
+  open_todo: One or two open questions this chapter leaves that you are pursuing, if any.
+  bibtex: |
+    @incollection{wang2026unified,
+     author = {Wang, Xiaoyu and Valavanis, Alexandra and Mahmood, Azhir and Mang, Andreas and Benning, Martin and Repetti, Audrey},
+     title = {A Unified Framework for Lifted Training and Inversion Approaches},
+     booktitle = {Machine Learning Solutions for Inverse Problems: Part B},
+     series = {Handbook of Numerical Analysis},
+     chapter = {9},
+     pages = {425--485},
+     publisher = {Elsevier},
+     year = {2026},
+     doi = {10.1016/bs.hna.2026.03.001}
+    }

@@ -1,0 +1,38 @@
+{%- comment -%}
+  One full publication entry. Data comes from _data/publications.yml; pass it as
+  {% include publication.html pub=p %}. The live demo named in `demo:` is included
+  from _includes/demos/. cite.js adds the BibTeX copy button.
+{%- endcomment -%}
+{%- assign p = include.pub -%}
+<article class="pub" id="{{ p.id }}">
+  <p class="pub__meta">{{ p.venue_short }} &middot; {{ p.kind }}</p>
+  <h3 class="pub__title"><a href="{{ p.url }}">{{ p.title }}</a></h3>
+  <p class="pub__authors">{% for a in p.authors %}{% if a == site.author.name %}<strong class="pub__me">{{ a }}</strong>{% else %}{{ a }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+  <p class="pub__venue">{{ p.venue }}</p>
+  <p class="pub__links">
+    {% for l in p.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}
+    <a href="#{{ p.id }}-bibtex">BibTeX</a>
+  </p>
+
+  {% if p.demo %}{% include demos/{{ p.demo }}.html %}{% endif %}
+
+  <dl class="facts">
+    <div class="facts__row"><dt>The problem</dt><dd>{{ p.problem | markdownify }}</dd></div>
+    <div class="facts__row"><dt>Approach</dt><dd>{{ p.approach | markdownify }}</dd></div>
+    {% if p.contribution != "" or jekyll.environment != "production" %}
+    <div class="facts__row facts__row--mine"><dt>My contribution</dt><dd>{% if p.contribution != "" %}{{ p.contribution | markdownify }}{% else %}{% include todo.html block=true text=p.contribution_todo %}{% endif %}</dd></div>
+    {% endif %}
+    <div class="facts__row"><dt>Principal results</dt><dd>{{ p.results | markdownify }}</dd></div>
+    <div class="facts__row"><dt>Limitations</dt><dd>{{ p.limitations | markdownify }}{% if p.open_todo %}{% include todo.html block=true text=p.open_todo %}{% endif %}</dd></div>
+    {% if p.reception %}<div class="facts__row"><dt>Reception</dt><dd>{{ p.reception | markdownify }}</dd></div>{% endif %}
+  </dl>
+
+  <details class="cite" id="{{ p.id }}-bibtex">
+    <summary>BibTeX</summary>
+    <div class="cite__body">
+      <pre><code>{{ p.bibtex | strip | xml_escape }}</code></pre>
+      <button type="button" class="cite__copy" data-copy hidden>Copy</button>
+    </div>
+  </details>
+</article>
+<script src="{{ '/assets/js/cite.js' | relative_url }}" defer></script>

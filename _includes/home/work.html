@@ -1,17 +1,40 @@
+{%- comment -%}
+  Homepage: the research hypothesis and the three directions in plain English.
+  The full agenda lives on research.html.
+{%- endcomment -%}
 <section id="work" class="section section--tint">
-  <div class="wrap split">
-    <div class="split__label">
-      <p class="eyebrow">Research</p>
-      <h2 class="h2">The hypothesis behind my research</h2>
-      <blockquote class="work__quote">Nature possesses discoverable computational structures that transcend individual physical systems, and deep learning may provide a new mathematical language for expressing them.</blockquote>
+  <div class="wrap">
+    <div class="split">
+      <div class="split__label">
+        <p class="eyebrow">What I&rsquo;m working towards</p>
+        <h2 class="h2">The hypothesis behind my research</h2>
+      </div>
+      <div class="split__body">
+        <blockquote class="work__quote work__quote--wide">Nature possesses discoverable computational structures that transcend individual physical systems, and deep learning may provide a new mathematical language for expressing them.</blockquote>
+      </div>
     </div>
-    <div class="split__body prose">
-      <p>My research asks whether AI can recover the hidden structure of a system from observations that are noisy, incomplete or indirect, and whether the structures it finds are shared across very different physical systems and scales. Today that means optimisation, analysis and the spectral structure of learning, applied to inverse problems.</p>
-      <p>The longer-term hope is to compose those structures into new explanations of how nature works: discovering physical laws, not just fitting data.</p>
-      <p class="work__links">
-        <a href="{{ '/research/' | relative_url }}">Research and publications &rarr;</a>
-        <a href="{{ '/ideas/' | relative_url }}">Three ideas behind my research, interactive &rarr;</a>
-      </p>
-    </div>
+
+    <ol class="directions">
+      <li class="directions__item">
+        <p class="directions__status directions__status--now">Current work</p>
+        <h3 class="directions__title"><a href="{{ '/research/#inference' | relative_url }}">Inference from imperfect information</a></h3>
+        <p>When can we recover how a system works from data that is noisy, incomplete or indirect, and how reliably?</p>
+      </li>
+      <li class="directions__item">
+        <p class="directions__status">Earlier work &amp; industry</p>
+        <h3 class="directions__title"><a href="{{ '/research/#universal' | relative_url }}">Universal representations of nature</a></h3>
+        <p>Do different physical systems share mathematical structure that a model could learn once and reuse?</p>
+      </li>
+      <li class="directions__item">
+        <p class="directions__status directions__status--later">Long-term</p>
+        <h3 class="directions__title"><a href="{{ '/research/#discovery' | relative_url }}">Compositional discovery of physical laws</a></h3>
+        <p>Can models discover the building blocks of physical laws, rather than just fit curves?</p>
+      </li>
+    </ol>
+
+    <p class="work__links">
+      <a href="{{ '/research/' | relative_url }}">Research agenda and publications &rarr;</a>
+      <a href="{{ '/ideas/' | relative_url }}">The mathematics of learning, interactive &rarr;</a>
+    </p>
   </div>
 </section>

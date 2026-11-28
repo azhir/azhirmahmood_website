@@ -1,0 +1,41 @@
+{%- comment -%}
+  Discovering governing equations with SINDy (explainers page).
+  Markup only; the behaviour lives in assets/js/demos/sindy.js, loaded below.
+  Use it on any page with: {% include demos/sindy.html %}
+{%- endcomment -%}
+<figure class="fig" data-fig="sindy">
+  <div class="fig__head">
+    <p class="fig__kicker">Live &middot; sparse regression over a library of candidate terms</p>
+    <p class="fig__stat" data-out="stat" aria-live="polite"></p>
+  </div>
+  <div class="fig__panels">
+    <div class="fig__panel">
+      <p class="fig__label">a &middot; measurements, and the motion the discovered law predicts</p>
+      <canvas class="fig__canvas" data-canvas="phase" role="img" aria-label="Noisy measurements of the system's state, with trajectories predicted by the discovered equations"></canvas>
+    </div>
+    <div class="fig__panel fig__panel--html">
+      <p class="fig__label">b &middot; primitives the model chose to compose</p>
+      <div class="lib" data-out="lib"></div>
+      <div class="eqs">
+        <p class="eqs__row"><span class="eqs__tag">found</span><span data-out="found"></span></p>
+        <p class="eqs__row eqs__row--true"><span class="eqs__tag">true</span><span data-out="truth"></span></p>
+      </div>
+    </div>
+  </div>
+  <div class="fig__legend">
+    <span><i class="sw sw--orange"></i>noisy measurements</span>
+    <span><i class="sw sw--white"></i>prediction from the discovered law</span>
+  </div>
+  <div class="fig__controls">
+    <div class="seg" role="group" aria-label="Hidden system">
+      <button type="button" data-sys="lv" aria-pressed="true">Predator&ndash;prey</button>
+      <button type="button" data-sys="osc" aria-pressed="false">Damped oscillator</button>
+      <button type="button" data-sys="vdp" aria-pressed="false">Van der Pol</button>
+    </div>
+    <label class="ctl"><span>measurement noise <b data-out="noise"></b></span><input type="range" min="0" max="0.5" step="0.01" value="0.05" data-in="noise"></label>
+    <label class="ctl"><span>simplicity &lambda; <b data-out="lam"></b></span><input type="range" min="0.02" max="0.5" step="0.01" value="0.1" data-in="lam"></label>
+  </div>
+  <figcaption class="fig__caption">Blue terms are the ones the model kept; orange terms are spurious. Try: raise the noise until the law breaks (around 30% here), then raise &lambda; to see how much a stronger preference for simplicity buys back.</figcaption>
+</figure>
+<script src="{{ '/assets/js/demo-kit.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/demos/sindy.js' | relative_url }}" defer></script>

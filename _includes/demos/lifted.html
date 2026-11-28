@@ -1,0 +1,28 @@
+{%- comment -%}
+  Illustration for the lifted-training chapter (shown with the publication).
+  Markup only; the behaviour lives in assets/js/demos/lifted.js, loaded below.
+  Use it on any page with: {% include demos/lifted.html %}
+{%- endcomment -%}
+<figure class="fig fig--pub" data-pub="lifted">
+  <div class="fig__head">
+    <p class="fig__kicker">Illustration &middot; training a network by cutting the chain</p>
+    <p class="fig__stat" data-out="stat" aria-live="polite"></p>
+  </div>
+  <div class="fig__panels fig__panels--chain">
+    <div class="fig__panel"><p class="fig__label">input &middot; tangled</p><canvas class="fig__canvas fig__canvas--sq" data-canvas="l0" role="img" aria-label="Input data: two interleaved crescents"></canvas></div>
+    <div class="fig__panel"><p class="fig__label">layer 1 &middot; z&#8321;</p><canvas class="fig__canvas fig__canvas--sq" data-canvas="l1" role="img" aria-label="Layer 1 auxiliary variables and the springs to the layer's output"></canvas></div>
+    <div class="fig__panel"><p class="fig__label">layer 2 &middot; z&#8322;</p><canvas class="fig__canvas fig__canvas--sq" data-canvas="l2" role="img" aria-label="Layer 2 auxiliary variables and springs"></canvas></div>
+    <div class="fig__panel"><p class="fig__label">layer 3 &middot; untangled</p><canvas class="fig__canvas fig__canvas--sq" data-canvas="l3" role="img" aria-label="Layer 3 auxiliary variables, with the two classes separated"></canvas></div>
+  </div>
+  <div class="fig__legend">
+    <span><i class="sw sw--sky"></i><i class="sw sw--orange"></i>the two classes</span>
+    <span><i class="sw sw--spring"></i>springs: each layer&rsquo;s output pulled towards its target z</span>
+  </div>
+  <div class="fig__controls">
+    <button type="button" class="btn-fig" data-act="play">Pause</button>
+    <button type="button" class="btn-fig btn-fig--ghost" data-act="reset">New data</button>
+  </div>
+  <figcaption class="fig__caption">Back-propagation trains a network as one long chain: the error at the end must travel back through every layer in turn, fading or exploding as it goes. Lifted training cuts the chain. Every layer gets its own target, z, joined to the previous layer by a spring (a penalty), and all layers move at once. Watch the targets run ahead and the layers catch up, until the springs go slack and the tangled classes come apart. The toy uses the Method of Auxiliary Coordinates on a three-layer network; the chapter covers far more.</figcaption>
+</figure>
+<script src="{{ '/assets/js/demo-kit.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/demos/lifted.js' | relative_url }}" defer></script>

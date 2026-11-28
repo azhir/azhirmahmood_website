@@ -1,0 +1,66 @@
+---
+layout: page
+title: Technical advisory
+eyebrow: Technical advisory &amp; AI investment
+heading: A technical read on AI companies.
+lede: I help investors and founders assess the science and engineering behind AI companies, particularly in science, engineering and the physical industries.
+description: Technical due diligence and advisory on AI companies in science and engineering, from Azhir Mahmood, an AI researcher at UCL and previously the first research hire at PhysicsX.
+---
+<section class="split">
+  <div class="split__label">
+    <h2 class="h3">Background</h2>
+  </div>
+  <div class="split__body prose">
+    <p>I bring together applied mathematics, research in scientific machine learning, three years of industrial research at <a href="{{ '/industry/' | relative_url }}">PhysicsX</a>, and experience as a founder pitching my own start-up to investors.</p>
+    <p>I&rsquo;ve done technical due diligence on AI companies for several investors, including <a href="https://www.liveio.global/">Inside Out</a>, an impact-focused investment collective. I don&rsquo;t name the companies I&rsquo;ve assessed.</p>
+  </div>
+</section>
+
+<section class="split split--spaced">
+  <div class="split__label">
+    <h2 class="h3">What I assess</h2>
+    <p class="split__note">The questions that separate a genuine technical advantage from a model with a pitch.</p>
+  </div>
+  <div class="split__body">
+    <ol class="numbered">
+      <li>
+        <h3>Is it new?</h3>
+        <p>Is the advance genuine, or a known method on a new dataset? How does it compare with the literature, open-source baselines and the classical numerical methods it claims to replace?</p>
+      </li>
+      <li>
+        <h3>Will it hold up on real data?</h3>
+        <p>Does the data match the conditions the product will meet, and how does the model behave when that data is noisy, sparse or shifted? Is its uncertainty calibrated?</p>
+      </li>
+      <li>
+        <h3>What is hard to copy?</h3>
+        <p>Proprietary data, integration into a customer&rsquo;s engineering workflow, or research capability, as opposed to what general-purpose foundation models will make cheap.</p>
+      </li>
+      <li>
+        <h3>What could stop it?</h3>
+        <p>Which parts of the roadmap depend on open research problems, which are execution, and whether accuracy and cost hold as customers and problem sizes grow.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+{% comment %}Shown in local preview only until the examples are written; then remove this if/endif.{% endcomment %}
+{% if jekyll.environment != "production" %}
+<section class="split split--spaced">
+  <div class="split__label">
+    <h2 class="h3">Examples</h2>
+  </div>
+  <div class="split__body prose">
+    <p>Diligence work is confidential, so I describe the kind of question rather than the company.</p>
+    {% include todo.html block=true text="Two or three anonymised examples of technical questions you have helped investors evaluate (sector, the claim being tested, what you looked at, and the kind of conclusion), with nothing that identifies the company or the investor's decision." %}
+  </div>
+</section>
+{% endif %}
+
+<section class="split split--spaced">
+  <div class="split__label">
+    <h2 class="h3">Get in touch</h2>
+  </div>
+  <div class="split__body prose">
+    <p>If you&rsquo;re evaluating an AI company in science or engineering, or building one, email me with a short description: <a href="mailto:{{ site.email }}?subject=Technical%20advisory">{{ site.email }}</a>.</p>
+  </div>
+</section>

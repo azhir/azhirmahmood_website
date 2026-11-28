@@ -1,0 +1,8 @@
+{%- comment -%} Contact and profile links from _config.yml; empty values are skipped. {%- endcomment -%}
+<a href="mailto:{{ site.email }}">Email</a>
+<a href="{{ '/cv/' | relative_url }}">CV</a>
+{% if site.links.linkedin != "" %}<a href="{{ site.links.linkedin }}">LinkedIn</a>{% endif %}
+{% if site.links.scholar != "" %}<a href="{{ site.links.scholar }}">Google Scholar</a>{% endif %}
+{% if site.links.github != "" %}<a href="{{ site.links.github }}">GitHub</a>{% endif %}
+{% if site.links.orcid != "" %}<a href="{{ site.links.orcid }}">ORCID</a>{% endif %}
+{% if site.links.x != "" %}<a href="{{ site.links.x }}">X</a>{% endif %}

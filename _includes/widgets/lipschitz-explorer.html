@@ -1,3 +1,7 @@
+{%- comment -%}
+  Interactive Lipschitz explorer used in the Lipschitz post.
+  Usage: {% include widgets/lipschitz-explorer.html id="some-id" %}
+{%- endcomment -%}
 {% assign widget_id = include.id | default: "lipschitz-explorer" %}
 
 <div id="{{ widget_id }}" class="lipschitz-widget">

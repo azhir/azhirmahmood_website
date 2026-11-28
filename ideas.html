@@ -1,9 +1,142 @@
 ---
-layout: default
-title: Three ideas behind my research
-lab: true
-description: Three classic results, interactive, that capture the questions Azhir Mahmood works on.
+layout: page
+math: true
+title: The mathematics of learning
+eyebrow: Interactive explainers
+heading: The mathematics of learning.
+lede: The mathematical ideas behind my research, each running live in your browser. Every explainer is labelled. Most are established results by others, included because they frame the questions I work on; demonstrations of my own published work are marked as mine.
+description: Interactive explainers on delay embedding, Feigenbaum universality, equation discovery and Lipschitz stability, with the mathematics, limitations and references, from Azhir Mahmood.
 redirect_from:
   - /lab/
 ---
-{% include home/lab.html %}
+<section class="split">
+  <div class="split__label">
+    <h2 class="h3">Contents</h2>
+    <p class="split__note">Each demo is a small implementation written for this page; the source is linked from each one.</p>
+  </div>
+  <div class="split__body">
+    <ul class="contents">
+      <li>
+        <a href="#takens"><span class="tag">Established</span><span class="contents__title">A hidden system, recovered from one noisy signal</span><span class="contents__meta">Takens (1981) &middot; direction 1</span></a>
+      </li>
+      <li>
+        <a href="#feigenbaum"><span class="tag">Established</span><span class="contents__title">Different systems, the same number</span><span class="contents__meta">Feigenbaum (1978) &middot; direction 2</span></a>
+      </li>
+      <li>
+        <a href="#sindy"><span class="tag">Established</span><span class="contents__title">Discovering the law from noisy measurements</span><span class="contents__meta">Brunton, Proctor &amp; Kutz (2016) &middot; direction 3</span></a>
+      </li>
+      {%- for post in site.posts %}{% if post.kind == 'Explainer' %}
+      <li>
+        <a href="{{ post.url | relative_url }}"><span class="tag">Established</span><span class="contents__title">{{ post.title }}</span><span class="contents__meta">Explainer &middot; {{ post.date | date: "%b %Y" }}</span></a>
+      </li>
+      {%- endif %}{% endfor %}
+      {%- for p in site.data.publications %}
+      <li>
+        <a href="{{ '/research/#' | append: p.id | relative_url }}"><span class="tag tag--mine">My research</span><span class="contents__title">{{ p.title }}</span><span class="contents__meta">{{ p.venue_short }} &middot; with a live illustration</span></a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<article class="explainer" id="takens">
+  <header class="explainer__head">
+    <p class="explainer__kicker"><span class="tag">Established</span> Takens (1981) &middot; <a href="{{ '/research/#inference' | relative_url }}">Direction 1: inference from imperfect information</a></p>
+    <h2 class="explainer__title">A hidden system, recovered from one noisy signal</h2>
+    <p class="explainer__lede">We rarely observe the whole state of a system. Here we see one coordinate of a chaotic system, corrupted by noise, and nothing else. Plotting the signal against delayed copies of itself recovers a faithful picture of the hidden three-dimensional attractor.</p>
+  </header>
+  {% include demos/takens.html %}
+  <dl class="facts">
+    <div class="facts__row"><dt>The mathematics</dt><dd>
+      <p>Let a hidden state $s(t)$ evolve on a compact manifold $M$ of dimension $d$ under a flow $\varphi_t$, and suppose we observe only one scalar function of it, $h(s(t))$. The delay map sends each hidden state to a vector of past measurements:</p>
+      $$ \Phi_{h,\tau}(s) = \big(h(s),\ h(\varphi_{-\tau}(s)),\ \dots,\ h(\varphi_{-(m-1)\tau}(s))\big) \in \mathbb{R}^m. $$
+      <p>In the demo, $s$ follows the Lorenz system ($\sigma = 10$, $\rho = 28$, $\beta = 8/3$), $h$ is the standardised $x$-coordinate plus Gaussian noise, and $m = 3$. Noise is reduced by singular spectrum analysis: form the Hankel matrix of lagged windows of the signal (here 30 samples), keep its leading singular components (here 6), and average back along anti-diagonals.</p>
+    </dd></div>
+    <div class="facts__row"><dt>What is proven</dt><dd>
+      <p><b>Takens&rsquo; theorem.</b> For generic $\varphi$ and $h$, and $m \ge 2d + 1$, the delay map $\Phi_{h,\tau}$ is an embedding of $M$: smooth and one-to-one, with a smooth inverse on its image. The hidden dynamics are therefore identifiable from one observable, up to a diffeomorphism. Sauer, Yorke and Casdagli extended the result to fractal attractors, requiring $m &gt; 2d_B$ for box-counting dimension $d_B$.</p>
+    </dd></div>
+    <div class="facts__row"><dt>Where it breaks</dt><dd>
+      <p>The theorems assume noise-free measurements and unlimited data; neither holds here, which is why denoising matters. For the Lorenz attractor ($d_B \approx 2.06$) the guarantee needs $m \ge 5$: three delays happen to look right, but self-intersections are not ruled out. Too short a delay collapses the copy onto the diagonal; too long a delay folds it. And the copy recovers the geometry only, not the governing equations or the physical coordinates.</p>
+    </dd></div>
+    <div class="facts__row facts__row--mine"><dt>Link to my research</dt><dd>
+      <p>Identifiability &ldquo;up to a change of coordinates&rdquo; is the right notion for much of <a href="{{ '/research/#inference' | relative_url }}">direction 1</a>: what an observation process determines about a system, and how stably that survives noise.</p>
+    </dd></div>
+    <div class="facts__row"><dt>References</dt><dd><ul class="refs">
+      <li>F. Takens. <a href="https://doi.org/10.1007/BFb0091924">Detecting strange attractors in turbulence</a>. <em>Dynamical Systems and Turbulence</em>, Lecture Notes in Mathematics 898, 366&ndash;381, 1981.</li>
+      <li>N. Packard, J. Crutchfield, J. D. Farmer, R. Shaw. <a href="https://doi.org/10.1103/PhysRevLett.45.712">Geometry from a time series</a>. <em>Physical Review Letters</em> 45, 712, 1980.</li>
+      <li>T. Sauer, J. A. Yorke, M. Casdagli. <a href="https://doi.org/10.1007/BF01053745">Embedology</a>. <em>Journal of Statistical Physics</em> 65, 579&ndash;616, 1991.</li>
+      <li>D. S. Broomhead, G. P. King. <a href="https://doi.org/10.1016/0167-2789(86)90031-X">Extracting qualitative dynamics from experimental data</a>. <em>Physica D</em> 20, 217&ndash;236, 1986.</li>
+    </ul>
+    <p class="source">Source: <a href="{{ site.source_url }}/assets/js/lab.js">assets/js/lab.js</a>, Fig. 1. Everything is computed in your browser.</p>
+    </dd></div>
+  </dl>
+</article>
+
+<!-- ============================================================ -->
+<article class="explainer" id="feigenbaum">
+  <header class="explainer__head">
+    <p class="explainer__kicker"><span class="tag">Established</span> Feigenbaum (1978) &middot; <a href="{{ '/research/#universal' | relative_url }}">Direction 2: universal representations</a></p>
+    <h2 class="explainer__title">Different systems, the same number</h2>
+    <p class="explainer__lede">Three unrelated models, of populations, oscillations and fish stocks, become chaotic through a cascade of period doublings. The gaps between doublings shrink by the same factor in all three.</p>
+  </header>
+  {% include demos/feigenbaum.html %}
+  <dl class="facts">
+    <div class="facts__row"><dt>The mathematics</dt><dd>
+      <p>Iterate $x_{n+1} = f_r(x_n)$ for a one-parameter family of maps with a single quadratic maximum. Here: the logistic map $r x (1 - x)$, the sine map $r \sin(\pi x)$ and the Ricker map $x\, e^{r (1 - x)}$. Let $R_n$ be the parameter at which the critical point lies on a superstable orbit of period $2^n$. Then, for every such family,</p>
+      $$ \delta = \lim_{n\to\infty} \frac{R_n - R_{n-1}}{R_{n+1} - R_n} = 4.669201609\ldots $$
+      <p>Your browser finds each $R_n$ by Newton&rsquo;s method and reports the ratios in panel (b).</p>
+    </dd></div>
+    <div class="facts__row"><dt>What is proven</dt><dd>
+      <p>Feigenbaum explained the constant by renormalisation. The doubling operator $(\mathcal{T}g)(x) = -\alpha\, g\big(g(x/\alpha)\big)$, with $\alpha = 2.502907\ldots$, has a fixed point $g^*$, and $\delta$ is the single unstable eigenvalue of $\mathcal{T}$ linearised at $g^*$. Any family that crosses the fixed point&rsquo;s stable manifold transversally inherits $\delta$. Lanford gave a computer-assisted proof in 1982; later work by Sullivan, McMullen and Lyubich gave conceptual proofs. The cascade has since been measured in convection in liquid mercury and in a driven electronic circuit.</p>
+    </dd></div>
+    <div class="facts__row"><dt>Where it breaks</dt><dd>
+      <p>The universality class depends on the order of the maximum: maps with a quartic maximum have a different $\delta$. The result describes the route to chaos, not the system, and applies to dissipative dynamics that reduce to one-dimensional maps. Experiments resolve only the first few doublings, so measured values agree with $\delta$ only to within their error bars.</p>
+    </dd></div>
+    <div class="facts__row facts__row--mine"><dt>Link to my research</dt><dd>
+      <p>The universality here is a property of an operator acting on a space of functions, not of any single map. That is the kind of shared structure <a href="{{ '/research/#universal' | relative_url }}">direction 2</a> looks for in learned models, and operator learning is one route to it. This is an analogy that motivates the question, not a result.</p>
+    </dd></div>
+    <div class="facts__row"><dt>References</dt><dd><ul class="refs">
+      <li>M. J. Feigenbaum. <a href="https://doi.org/10.1007/BF01020332">Quantitative universality for a class of nonlinear transformations</a>. <em>Journal of Statistical Physics</em> 19, 25&ndash;52, 1978.</li>
+      <li>O. E. Lanford III. <a href="https://doi.org/10.1090/S0273-0979-1982-15008-X">A computer-assisted proof of the Feigenbaum conjectures</a>. <em>Bulletin of the AMS</em> 6, 427&ndash;435, 1982.</li>
+      <li>A. Libchaber, C. Laroche, S. Fauve. <a href="https://doi.org/10.1051/jphyslet:01982004307021100">Period doubling cascade in mercury, a quantitative measurement</a>. <em>Journal de Physique Lettres</em> 43, 211&ndash;216, 1982.</li>
+      <li>P. S. Linsay. <a href="https://doi.org/10.1103/PhysRevLett.47.1349">Period doubling and chaotic behavior in a driven anharmonic oscillator</a>. <em>Physical Review Letters</em> 47, 1349, 1981.</li>
+    </ul>
+    <p class="source">Source: <a href="{{ site.source_url }}/assets/js/lab.js">assets/js/lab.js</a>, Fig. 2.</p>
+    </dd></div>
+  </dl>
+</article>
+
+<!-- ============================================================ -->
+<article class="explainer" id="sindy">
+  <header class="explainer__head">
+    <p class="explainer__kicker"><span class="tag">Established</span> Brunton, Proctor &amp; Kutz (2016) &middot; <a href="{{ '/research/#discovery' | relative_url }}">Direction 3: compositional discovery</a></p>
+    <h2 class="explainer__title">Discovering the law from noisy measurements</h2>
+    <p class="explainer__lede">The model never sees the equations. It sees noisy measurements of a moving system and a library of candidate terms, and must explain the motion with as few terms as possible.</p>
+  </header>
+  {% include demos/sindy.html %}
+  <dl class="facts">
+    <div class="facts__row"><dt>The mathematics</dt><dd>
+      <p>Measure the state $X = [x(t_1), \dots, x(t_m)]^\top$, estimate its time derivative $\dot X$, and evaluate a library of candidate functions on the data, here $\Theta(X) = [\,1,\ x,\ y,\ x^2,\ xy,\ y^2,\ x^3,\ x^2y,\ xy^2,\ y^3\,]$. Then seek a sparse matrix of coefficients with</p>
+      $$ \dot X \approx \Theta(X)\, \Xi. $$
+      <p>Sequentially thresholded least squares alternates a least-squares fit with setting every coefficient smaller than $\lambda$ to zero. Derivatives here come from a Savitzky&ndash;Golay filter (window 21, cubic).</p>
+    </dd></div>
+    <div class="facts__row"><dt>What is known</dt><dd>
+      <p>Under conditions on the library, the thresholded iteration converges, and its fixed points are local minimisers of an $\ell_0$-penalised least-squares problem (Zhang &amp; Schaeffer, 2019). Exact recovery needs the true terms to be in the library, and the library&rsquo;s columns not to be too correlated along the data.</p>
+    </dd></div>
+    <div class="facts__row"><dt>Where it breaks</dt><dd>
+      <p>Differentiating noisy data is itself an ill-posed inverse problem, which is why recovery collapses as noise grows (at around 30% in this demo). The library must contain the right terms in the right coordinates; $\lambda$ trades sparsity against fit; and correlated terms can stand in for each other. Weak formulations that avoid pointwise derivatives are much more robust to noise (Messenger &amp; Bortz, 2021).</p>
+    </dd></div>
+    <div class="facts__row facts__row--mine"><dt>Link to my research</dt><dd>
+      <p>Here the primitives are fixed in advance. <a href="{{ '/research/#discovery' | relative_url }}">Direction 3</a> asks whether they can be learned and reused across systems; direction 1 explains why discovery fails under noise.</p>
+    </dd></div>
+    <div class="facts__row"><dt>References</dt><dd><ul class="refs">
+      <li>S. L. Brunton, J. L. Proctor, J. N. Kutz. <a href="https://doi.org/10.1073/pnas.1517384113">Discovering governing equations from data by sparse identification of nonlinear dynamical systems</a>. <em>PNAS</em> 113, 3932&ndash;3937, 2016.</li>
+      <li>M. Schmidt, H. Lipson. <a href="https://doi.org/10.1126/science.1165893">Distilling free-form natural laws from experimental data</a>. <em>Science</em> 324, 81&ndash;85, 2009.</li>
+      <li>L. Zhang, H. Schaeffer. <a href="https://doi.org/10.1137/18M1189828">On the convergence of the SINDy algorithm</a>. <em>Multiscale Modeling &amp; Simulation</em> 17, 948&ndash;972, 2019.</li>
+      <li>D. A. Messenger, D. M. Bortz. <a href="https://doi.org/10.1137/20M1343166">Weak SINDy: Galerkin-based data-driven model selection</a>. <em>Multiscale Modeling &amp; Simulation</em> 19, 1474&ndash;1497, 2021.</li>
+    </ul>
+    <p class="source">Source: <a href="{{ site.source_url }}/assets/js/lab.js">assets/js/lab.js</a>, Fig. 3.</p>
+    </dd></div>
+  </dl>
+</article>

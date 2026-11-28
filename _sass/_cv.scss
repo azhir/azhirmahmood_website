@@ -1,0 +1,68 @@
+// _cv.scss: CV page.
+
+/* ---------- CV ---------- */
+
+.cv { max-width: 880px; }
+.cv__bar { padding-bottom: 20px; border-bottom: 1px solid var(--ink); }
+.cv__contact { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; font-size: 0.92rem; }
+.cv__actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 16px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.btn-line:hover { color: var(--paper); background: var(--ink); }
+.btn-line--solid { color: var(--paper); background: var(--accent); border-color: var(--accent); }
+.btn-line--solid:hover { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.cv .btn-line { text-decoration: none; }
+.cv .btn-line--solid, .cv .btn-line--solid:hover { color: var(--paper); }
+.cv__request {
+  margin-top: 18px;
+  padding: 16px 18px;
+  font-size: 0.94rem;
+  color: var(--ink-2);
+  background: var(--paper-2);
+  border-radius: 8px;
+}
+.cv__request p { margin: 0; }
+.cv__request .cv__actions { margin-top: 12px; }
+.cv__footer { margin: 22px 0 0; font-size: 0.9rem; color: var(--ink-3); }
+.cv__section {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 8px 32px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line-2);
+}
+.cv__h {
+  margin: 0;
+  padding-top: 3px;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.cv__body { min-width: 0; font-size: 0.96rem; line-height: 1.6; color: var(--ink-2); }
+.cv__body p { margin: 0; }
+.cv__item { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 2px 18px; }
+.cv__item + .cv__item { margin-top: 14px; }
+.cv__when { padding-top: 2px; font-family: var(--mono); font-size: 0.78rem; color: var(--ink-3); }
+.cv__what strong { font-weight: 600; color: var(--ink); }
+.cv__body .cv__note { margin-top: 4px; }
+.cv__body ul { margin: 6px 0 0; padding-left: 1.1em; }
+.cv__body li { margin: 2px 0; }@media (max-width: 640px) {
+  .cv__section { grid-template-columns: 1fr; }
+  .cv__item { grid-template-columns: 1fr; }
+}

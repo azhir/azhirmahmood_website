@@ -1,19 +1,18 @@
+{%- comment -%}
+  Base layout for every page: head, header, main content, footer.
+  Components that need JavaScript load their own scripts (see _includes/demos/).
+{%- endcomment -%}
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
   {% include head.html %}
 </head>
-<body>
+<body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
   <a class="skip-link" href="#main">Skip to content</a>
   {% include header.html %}
   <main id="main">
     {{ content }}
   </main>
   {% include footer.html %}
-  {% if page.pubs %}<script src="{{ '/assets/js/pubs.js' | relative_url }}" defer></script>{% endif %}
-  {% if page.hero %}<script src="{{ '/assets/js/hero-portrait.js' | relative_url }}" defer></script>{% endif %}
-  {% if page.lab %}
-  <script src="{{ '/assets/js/lab.js' | relative_url }}" defer></script>
-  {% endif %}
 </body>
 </html>
