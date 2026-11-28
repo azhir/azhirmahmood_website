@@ -1,7 +1,7 @@
-title: Azhir Mahmood
+title: Azhir
 tagline: Mathematics for AI that learns from an imperfect world
 description: >-
-  Azhir Mahmood is an applied mathematician and AI researcher at UCL developing mathematical
+  Azhir is an applied mathematician and AI researcher at UCL developing mathematical
   foundations for AI that recovers the structure of physical systems from
   noisy, incomplete and indirect observations. Previously the first research
   hire at PhysicsX.
@@ -10,7 +10,7 @@ baseurl: ""
 lang: en_GB
 
 author:
-  name: Azhir Mahmood
+  name: Azhir   # the name shown across the site; papers keep the published name
   url: "https://azhirmahmood.com/about/"
 
 # Contact links, used in the header, footer, homepage, CV and post bylines.
@@ -30,7 +30,7 @@ twitter:
   username: azhir_io
   card: summary_large_image
 social:
-  name: Azhir Mahmood
+  name: Azhir
   links:
     - "https://www.linkedin.com/in/azhir/"
     - "https://scholar.google.com/citations?user=W9bB1oQAAAAJ"

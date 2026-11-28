@@ -200,3 +200,54 @@
   .site-header__inner { padding-top: 6px; padding-bottom: 6px; }
   .site-nav { width: 100%; gap: 0 18px; }
 }
+
+/* ---------- Video: a still image that links out (no embeds, no tracking) ---------- */
+
+.video { max-width: 560px; margin: 28px 0; }
+.video .video__link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  color: var(--on-night);
+  text-decoration: none;
+  background: var(--night);
+  border-radius: 6px;
+}
+.video__link img { display: block; width: 100%; height: auto; transition: transform 0.3s ease, opacity 0.2s ease; }
+.video__link:hover img { opacity: 0.9; transform: scale(1.02); }
+.video__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  background: rgba(7, 13, 22, 0.74);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(243, 246, 250, 0.35);
+}
+.video__play::after {
+  content: "";
+  position: absolute;
+  top: 21px;
+  left: 26px;
+  border-style: solid;
+  border-width: 11px 0 11px 18px;
+  border-color: transparent transparent transparent var(--on-night);
+}
+.video__label {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 5px 9px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  background: rgba(7, 13, 22, 0.74);
+  border-radius: 3px;
+}
+.video figcaption { margin-top: 10px; font-size: 0.9rem; line-height: 1.55; color: var(--ink-3); }
+@media (prefers-reduced-motion: reduce) {
+  .video__link img { transition: none; }
+  .video__link:hover img { transform: none; }
+}

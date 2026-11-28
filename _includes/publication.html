@@ -7,7 +7,7 @@
 <article class="pub" id="{{ p.id }}">
   <p class="pub__meta">{{ p.venue_short }} &middot; {{ p.kind }}</p>
   <h3 class="pub__title"><a href="{{ p.url }}">{{ p.title }}</a></h3>
-  <p class="pub__authors">{% for a in p.authors %}{% if a == site.author.name %}<strong class="pub__me">{{ a }}</strong>{% else %}{{ a }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+  <p class="pub__authors">{% for a in p.authors %}{% if a contains site.author.name %}<strong class="pub__me">{{ a }}</strong>{% else %}{{ a }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
   <p class="pub__venue">{{ p.venue }}</p>
   <p class="pub__links">
     {% for l in p.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}

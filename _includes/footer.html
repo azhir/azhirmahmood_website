@@ -3,7 +3,7 @@
 {%- endcomment -%}
 <footer class="site-footer">
   <div class="wrap site-footer__inner">
-    <span>&copy; {{ 'now' | date: '%Y' }} Azhir Mahmood</span>
+    <span>&copy; {{ 'now' | date: '%Y' }} {{ site.author.name }}</span>
     <nav class="site-footer__nav" aria-label="Elsewhere">
       <a href="{{ '/advisory/' | relative_url }}">Advisory</a>
       {% include contact-links.html %}

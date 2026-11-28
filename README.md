@@ -1,6 +1,6 @@
 # azhirmahmood.com
 
-Personal site of Azhir Mahmood. It's built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages, so pushing to `main` publishes it at azhirmahmood.com.
+Personal site of Azhir. It's built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages, so pushing to `main` publishes it at azhirmahmood.com.
 
 ## Run it locally
 
@@ -84,6 +84,17 @@ If it belongs in the menu, add it to `_data/nav.yml`.
 1. **Create `_includes/demos/<name>.html`** with the markup. Put `data-fig="<name>"` on the `<figure>`, and copy the two `<script>` tags from the end of an existing demo.
 2. **Create `assets/js/demos/<name>.js`.** Find your figure with `document.querySelector('[data-fig="<name>"]')`. Shared helpers for canvases, random numbers and on-screen detection are on `window.DemoKit`; see the list at the top of `assets/js/demo-kit.js`.
 3. **Use it anywhere** with `{% include demos/<name>.html %}`. The demo loads its own scripts.
+
+### Add a video
+
+Save a still image in `assets/images/`, then use:
+
+```liquid
+{% include video.html url="https://www.youtube.com/watch?v=..." image="/assets/images/my-video.jpg"
+   width=640 height=426 duration="1:21" title="What it shows" caption="One or two sentences." %}
+```
+
+It shows the image with a play button and links out to the video, so nothing from YouTube loads on the site and it stays tracker-free.
 
 ### Mark missing information
 

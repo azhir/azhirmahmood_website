@@ -4,8 +4,8 @@
 # here.
 #
 # Rules kept deliberately:
-# - No years for Cambridge or Entrepreneur First (they would date the early
-#   career). Career dates from 2021 onwards are fine.
+# - No years for Cambridge or school. Career dates from 2020 onwards are fine
+#   (Azhir confirmed the PulsePal dates on 28 Nov 2026).
 # - Never describe the PhD as awarded.
 # - Fields marked "todo" render as a visible placeholder in local preview only
 #   (jekyll serve) and are hidden on the live site.
@@ -26,22 +26,23 @@ experience:
     title: Research Scientist
     org: PhysicsX
     org_url: /industry/
-    summary: First research hire. Started and initially led its Large Physics Models, ran its data strategy for training foundation models, and led the research behind its first major commercial contract.
+    summary: First research hire. Started and initially led its Large Physics Models, ran its data strategy for foundation models, led the research behind its first major contract, and trained its first four research hires after the Series A.
   - when: "2021"
     title: Strategy and Machine Learning Consultant
     org: Directed Systems
     summary: Surgical decision-support start-up. Rebuilt its scientific story for investors and its clinical data pipeline.
-  - title: Co-founder and CEO
+  - when: 2020–2021
+    title: Co-founder and CEO
     org: PulsePal
     summary: Medical-device start-up funded by Entrepreneur First. Hospital contracts and approval for clinical trials.
 
 # The detailed version of all of this lives in private/full-cv.md (not committed).
 education:
-  - when: 2022–present
+  - when: 2021–present
     title: PhD (in progress)
     org: University College London
-  - when: 2021–2022
-    title: MRes, Machine Learning and Medical Imaging
+  - when: "2022"
+    title: MRes, Machine Learning and Medical Imaging (within the PhD programme)
     org: University College London
   - title: BA, Natural Sciences (Theoretical Astrophysics)
     org: University of Cambridge
@@ -70,12 +71,8 @@ service:
     note: Including speakers from Max Welling’s group.
 
 advisory:
-  - kind: Technical due diligence
-    title: AI companies for several investors
-    including: Inside Out
-    including_note: an impact-focused investment collective
-    url: https://www.liveio.global/
-    # Never name the companies assessed or any deal details.
+  # One line, Markdown allowed. Never name the companies assessed or any deal details.
+  - line: "Technical due diligence on AI companies for angel investors and [Inside Out](https://www.liveio.global/)."
 
 groups:
   - kind: UCL

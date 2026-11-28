@@ -2,9 +2,9 @@
 layout: page
 title: CV
 eyebrow: CV &middot; public summary
-heading: Azhir Mahmood
+heading: Azhir
 lede: Applied mathematician and AI researcher, University College London. Previously Research Scientist at PhysicsX, its first research hire.
-description: One-page CV summary for Azhir Mahmood, AI researcher at UCL and previously the first research hire at PhysicsX. Full CV available on request.
+description: One-page CV summary for Azhir, AI researcher at UCL and previously the first research hire at PhysicsX. Full CV available on request.
 body_class: cv-page
 ---
 {%- assign cv = site.data.cv -%}
@@ -32,7 +32,7 @@ body_class: cv-page
   <section class="cv__section">
     <h2 class="cv__h">Profile</h2>
     <div class="cv__body">
-      <p>Applied mathematician and AI researcher working on how AI can recover the structure of physical systems from noisy, incomplete and indirect observations. Previously three years at PhysicsX as its first research hire; now at UCL, working with {{ cv.now.supervisors }}.</p>
+      <p>Applied mathematician and AI researcher, building machine-learning systems since 2020: as a start-up co-founder and CEO, as the first research hire at PhysicsX, and now at UCL, working with {{ cv.now.supervisors }} on how AI can recover the structure of physical systems from noisy, incomplete and indirect observations.</p>
     </div>
   </section>
 
@@ -69,7 +69,7 @@ body_class: cv-page
       {%- for p in site.data.publications %}
       <div class="cv__item">
         <p class="cv__when">{{ p.year }}</p>
-        <p class="cv__what"><a href="{{ p.url }}">{{ p.title }}</a>. {% for a in p.authors %}{% assign surname = a | split: " " | last %}{% if a == site.author.name %}<strong>{{ surname }}</strong>{% else %}{{ surname }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}. {% assign y = p.year | append: "" %}<em>{{ p.venue_short | remove: y | remove: "," | strip }}</em>.</p>
+        <p class="cv__what"><a href="{{ p.url }}">{{ p.title }}</a>. {% assign coauthors = "" | split: "" %}{% for a in p.authors %}{% unless a contains site.author.name %}{% assign surname = a | split: " " | last %}{% assign coauthors = coauthors | push: surname %}{% endunless %}{% endfor %}With {% if coauthors.size > 1 %}{{ coauthors | pop | join: ', ' }} and {{ coauthors | last }}{% else %}{{ coauthors | first }}{% endif %}. {% assign y = p.year | append: "" %}<em>{{ p.venue_short | remove: y | remove: "," | strip }}</em>.</p>
       </div>
       {%- endfor %}
     </div>
@@ -97,7 +97,7 @@ body_class: cv-page
     <h2 class="cv__h">Advisory</h2>
     <div class="cv__body">
       {%- for a in cv.advisory %}
-      <p class="cv__what">{{ a.kind }} on {{ a.title }}, including <a href="{{ a.url }}">{{ a.including }}</a>. <a class="cv__more" href="{{ '/advisory/' | relative_url }}">More</a></p>
+      <p class="cv__what">{{ a.line | markdownify | remove: '<p>' | remove: '</p>' | strip }} <a class="cv__more" href="{{ '/advisory/' | relative_url }}">More</a></p>
       {%- endfor %}
     </div>
   </section>

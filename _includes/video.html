@@ -1,0 +1,17 @@
+{%- comment -%}
+  A video shown as a still image that links out to YouTube (or anywhere).
+  Nothing from the video host loads on this site, so it stays tracker-free.
+  Usage:
+    {% include video.html url="https://www.youtube.com/watch?v=..." image="/assets/images/x.jpg"
+       width=640 height=426 duration="1:21"
+       title="What the video shows (read by screen readers)"
+       caption="One or two sentences under the image." %}
+{%- endcomment -%}
+<figure class="video">
+  <a class="video__link" href="{{ include.url }}">
+    <img src="{{ include.image | relative_url }}" alt="{{ include.title }}" width="{{ include.width }}" height="{{ include.height }}" loading="lazy" decoding="async">
+    <span class="video__play" aria-hidden="true"></span>
+    <span class="video__label">Watch on YouTube{% if include.duration %} &middot; {{ include.duration }}{% endif %}</span>
+  </a>
+  {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>
