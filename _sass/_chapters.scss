@@ -1,0 +1,186 @@
+// _chapters.scss: editorial chapter layout (used by the Industry page).
+// A chapter list that stays in view on wide screens; dated chapters with a title
+// and introduction; milestone lists, where major contributions get larger type
+// than supporting context (.milestones--context).
+
+.chapters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+}
+
+/* ---------- Chapter list ---------- */
+
+.chapters__nav ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--line-2);
+}
+.chapters__nav a {
+  display: block;
+  margin-left: -1px;
+  padding: 10px 0 10px 18px;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+}
+.chapters__nav a span {
+  display: block;
+  margin-bottom: 3px;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+.chapters__nav a:hover { color: var(--accent); }
+.chapters__nav a[aria-current="true"] { color: var(--ink); border-left-color: var(--accent); }
+.chapters__nav a[aria-current="true"] span { color: var(--accent); }
+
+@media (min-width: 1000px) {
+  .chapters { grid-template-columns: 210px minmax(0, 1fr); gap: 72px; }
+  .chapters__nav { position: sticky; top: 32px; align-self: start; }
+}
+@media (max-width: 999px) {
+  .chapters__nav ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    padding-bottom: 14px;
+    border-left: 0;
+    border-bottom: 1px solid var(--line-2);
+  }
+  .chapters__nav a { margin: 0; padding: 6px 0; border-left: 0; }
+}
+
+/* ---------- Chapters ---------- */
+
+.chapters__body { min-width: 0; }
+.chapter { scroll-margin-top: 24px; }
+.chapter + .chapter {
+  margin-top: clamp(72px, 8vw, 112px);
+  padding-top: clamp(56px, 6vw, 88px);
+  border-top: 1px solid var(--line);   // subtle separation between chapters
+}
+
+.chapter__head { max-width: 46rem; margin-bottom: 36px; }
+.chapter__date {
+  margin: 0;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.chapter__title {
+  margin: 10px 0 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.chapter__intro { margin: 18px 0 0; font-size: 1.14rem; line-height: 1.65; color: var(--ink-2); }
+
+.chapter__part { margin-top: 44px; }
+.chapter__label {
+  margin: 0 0 14px;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.chapter__text { max-width: 44rem; margin: 0 0 12px; font-size: 1rem; line-height: 1.7; color: var(--ink-2); }
+.chapter__close { margin-top: 32px; }
+.chapter__links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 18px 0 0; }
+.chapter__links a { font-weight: 600; font-size: 0.92rem; text-decoration: none; }
+
+/* ---------- Milestones ---------- */
+
+.milestones { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.milestones > li { padding: 22px 0; border-bottom: 1px solid var(--line-2); }
+.milestones__meta {
+  margin: 0 0 8px;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+}
+.milestones__lead {
+  max-width: 44rem;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.24rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.milestones__note { max-width: 44rem; margin: 8px 0 0; font-size: 0.98rem; line-height: 1.68; color: var(--ink-2); }
+.milestones .video { margin: 22px 0; }
+
+// Supporting context: smaller and quieter than the major milestones.
+.milestones--context { border-top-color: var(--line-2); }
+.milestones--context > li { padding: 16px 0; }
+.milestones--context .milestones__lead { font-size: 1.04rem; }
+.milestones--context .milestones__note { font-size: 0.94rem; color: var(--ink-3); }
+
+/* ---------- An early influence ---------- */
+
+.influence { max-width: 44rem; margin-top: 44px; padding: 2px 0 2px 20px; border-left: 2px solid var(--accent); }
+.influence p:last-child { margin: 0; font-size: 1rem; line-height: 1.7; color: var(--ink-2); }
+
+/* ---------- Links inside chapters ---------- */
+
+.chapter__intro a,
+.chapter__text a,
+.milestones a,
+.influence a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-soft);
+  text-underline-offset: 3px;
+}
+.chapter__intro a:hover,
+.chapter__text a:hover,
+.milestones a:hover,
+.influence a:hover { color: var(--accent); }
+.chapter__links a { color: var(--accent); text-decoration: none; }
+.milestones .video .video__link { color: var(--on-night); text-decoration: none; }
+
+.chapter .photo { max-width: 760px; }
+
+/* ---------- Prominence by chapter ---------- */
+
+// Prose for achievements that read better as sentences than as headlines.
+// One bold opening sentence per paragraph carries the achievement.
+.chapter__prose { max-width: 44rem; }
+.chapter__prose p { margin: 0 0 1.1em; font-size: 1.06rem; line-height: 1.75; color: var(--ink-2); }
+.chapter__prose p:last-child { margin-bottom: 0; }
+.chapter__prose + .video { margin-top: 24px; }
+.chapter__prose strong { font-weight: 600; color: var(--ink); }
+.chapter__prose a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-soft);
+  text-underline-offset: 3px;
+}
+.chapter__prose a:hover { color: var(--accent); }
+
+// The early chapter is compact and understated.
+.chapter--minor .chapter__title { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+.chapter--minor .chapter__intro { font-size: 1.02rem; }
+.milestones--compact { border-top-color: var(--line-2); }
+.milestones--compact > li { padding: 12px 0; }
+.milestones--compact .milestones__meta { margin-bottom: 4px; }
+.milestones--compact .milestones__note { margin-top: 0; font-size: 0.94rem; }
+
+// An aside straight after a chapter introduction needs no extra gap.
+.chapter__head + .influence { margin-top: 0; margin-bottom: 8px; }

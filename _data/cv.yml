@@ -30,11 +30,11 @@ experience:
   - when: "2021"
     title: Strategy and Machine Learning Consultant
     org: Directed Systems
-    summary: Surgical decision-support start-up. Rebuilt its scientific story for investors and its clinical data pipeline.
+    summary: Surgical decision-support start-up. Introduced deep learning for time series, built its clinical data pipeline and rebuilt its investor story.
   - when: 2020–2021
     title: Co-founder and CEO
     org: PulsePal
-    summary: Medical-device start-up funded by Entrepreneur First. Hospital contracts and approval for clinical trials.
+    summary: Medical AI start-up founded through Entrepreneur First. Hospital agreements, and clinical trials towards MHRA and FDA approval.
 
 # The detailed version of all of this lives in private/full-cv.md (not committed).
 education:

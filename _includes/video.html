@@ -1,17 +1,20 @@
 {%- comment -%}
-  A video shown as a still image that links out to YouTube (or anywhere).
-  Nothing from the video host loads on this site, so it stays tracker-free.
+  A video that plays in place. The page shows a still image; the video player
+  (YouTube's privacy-enhanced embed) loads only when someone presses play, so
+  nothing from YouTube loads before that and the site stays tracker-free.
+  Without JavaScript the still links to the video instead.
   Usage:
-    {% include video.html url="https://www.youtube.com/watch?v=..." image="/assets/images/x.jpg"
-       width=640 height=426 duration="1:21"
+    {% include video.html youtube="VIDEO_ID" image="/assets/images/x.jpg"
+       width=1280 height=720 duration="1:04"
        title="What the video shows (read by screen readers)"
-       caption="One or two sentences under the image." %}
+       caption="One or two sentences under the video." %}
 {%- endcomment -%}
 <figure class="video">
-  <a class="video__link" href="{{ include.url }}">
+  <a class="video__link" href="https://www.youtube.com/watch?v={{ include.youtube }}" data-youtube="{{ include.youtube }}" data-title="{{ include.title | escape }}" style="aspect-ratio: {{ include.width }} / {{ include.height }}">
     <img src="{{ include.image | relative_url }}" alt="{{ include.title }}" width="{{ include.width }}" height="{{ include.height }}" loading="lazy" decoding="async">
     <span class="video__play" aria-hidden="true"></span>
-    <span class="video__label">Watch on YouTube{% if include.duration %} &middot; {{ include.duration }}{% endif %}</span>
+    <span class="video__label">Play video{% if include.duration %} &middot; {{ include.duration }}{% endif %}</span>
   </a>
   {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
 </figure>
+<script src="{{ '/assets/js/video.js' | relative_url }}" defer></script>

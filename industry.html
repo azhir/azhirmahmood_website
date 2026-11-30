@@ -1,84 +1,192 @@
 ---
 layout: page
 title: Industry
-eyebrow: Industry &middot; PhysicsX, 2023&ndash;2026
-heading: From research to industrial AI.
-lede: Three years at PhysicsX as its first research hire, from the company&rsquo;s stealth stage through its early growth.
-description: Azhir's three years at PhysicsX as its first research hire, taking scientific machine learning from research into commercial engineering work.
+eyebrow: Industry
+heading: Research, ventures and industrial AI.
+lede: "My career has moved between science and its applications: engineering and research at Cambridge, a medical AI venture through Entrepreneur First, three years helping build PhysicsX as its first research hire, and now fundamental research on how AI learns from imperfect data. Each stage built what the next one needed."
+description: "Azhir's work across research and industry: helping build PhysicsX as its first research hire, co-founding PulsePal through Entrepreneur First, research collaborations, and early engineering work."
 ---
-<section class="split">
-  <div class="split__label">
-    <h2 class="h3">The role</h2>
-  </div>
-  <div class="split__body prose">
-    <p><a href="https://www.physicsx.ai/">PhysicsX</a> builds AI for engineering in advanced industries, where models must learn from simulation and measurement data about physical systems. I joined in 2023, before the Series A, as a Research Scientist: the first research hire and the fifteenth employee.</p>
-    <p>I worked across every part of the business, from research and engineering to production, delivery and commercial strategy, with industrial customers including Rio Tinto. Beyond my own projects, I advised teams across the company&rsquo;s customer work on how to improve their models. The company has since <a href="https://tech.eu/2026/06/08/physicsx-raises-300m-at-24bn-valuation/">raised $300m at a $2.4bn valuation</a>.</p>
-  </div>
-</section>
+{%- comment -%}
+  The Industry page: four chapters in reverse chronological order, beside a
+  chapter list that stays in view on wide screens. Styles: _sass/_chapters.scss.
+  The current chapter is highlighted by assets/js/chapters.js (loaded at the end).
+  Keep Rio Tinto out of the sentence about the first major commercial contract.
+  Early experiences carry no dates (none are on record, and age stays private).
+{%- endcomment -%}
+<div class="chapters">
+  <nav class="chapters__nav" aria-label="Chapters">
+    <ol>
+      <li><a href="#fundamental"><span>2026&ndash;present</span>Return to fundamental research</a></li>
+      <li><a href="#physicsx"><span>2023&ndash;2026</span>Building PhysicsX</a></li>
+      <li><a href="#ventures"><span>2020&ndash;2023</span>Entrepreneur First and early ventures</a></li>
+      <li><a href="#early"><span>Before 2020</span>Early research and engineering</a></li>
+    </ol>
+  </nav>
 
-<section class="split split--spaced">
-  <div class="split__label">
-    <h2 class="h3">What I built</h2>
-  </div>
-  <div class="split__body">
-    <ul class="records">
-      <li>
-        <p class="records__meta">Large Physics Models</p>
-        <p class="records__title">Started and initially led the company&rsquo;s <a href="https://airplane.physicsx.ai/">Large Physics Models</a>, scaling my PhD work on neural operators and geometric deep learning into foundation models for engineering simulation.</p>
-        <p class="records__note">I built the infrastructure around them; the first applications were in fluid dynamics.</p>
-      </li>
-      <li>
-        <p class="records__meta">Data strategy</p>
-        <p class="records__title">Started and ran the company&rsquo;s data strategy for training foundation models, benchmarking and research.</p>
-      </li>
-      <li>
-        <p class="records__meta">Commercial research</p>
-        <p class="records__title">Led the research behind the company&rsquo;s first major commercial contract.</p>
-        <p class="records__note">I wrote the neural-operator code, which reached state-of-the-art results in a detailed comparison of methods that I ran, and presented the research to clients.</p>
-      </li>
-      <li>
-        <p class="records__meta">Inverse problems and theory</p>
-        <p class="records__title">Brought inverse-problems theory and optimisation, where my research began, into the company&rsquo;s work.</p>
-      </li>
-      <li>
-        <p class="records__meta">Training the research team</p>
-        <p class="records__title">Trained the company&rsquo;s first four research hires after its Series A, running their training programme.</p>
-        <p class="records__note">Two of them went on to take over the Large Physics Models work.</p>
-      </li>
-      <li>
-        <p class="records__meta">A bridge to academic research</p>
-        <p class="records__title">Started and ran the company&rsquo;s invited speaker series, and was its link to academic and frontier AI research.</p>
-        <p class="records__note">The series ran fortnightly to monthly, with speakers from universities and companies, including Professor <a href="https://www.ucl.ac.uk/mathematical-physical-sciences/departments/statistical-science/people/academic-and-lecturing-staff/professor-ricardo-silva">Ricardo Silva</a> (UCL) and Julian Suk (TUM). My <a href="{{ '/research/#deep-random-features' | relative_url }}">ICLR 2025 paper</a> also lists PhysicsX alongside UCL as an affiliation.</p>
-      </li>
-    </ul>
-  </div>
-</section>
+  <div class="chapters__body">
 
-<section class="split split--spaced">
-  <div class="split__label">
-    <h2 class="h3">Why I went back to research</h2>
-  </div>
-  <div class="split__body prose">
-    <p>Most of what I built at PhysicsX was proprietary, so it could not become published research. Three years there also showed me what modern deep learning can and can&rsquo;t do on real engineering problems, where data is noisy, incomplete and often indirect. I returned to UCL to pursue the more fundamental questions underneath, in the open: how models learn, and how they can learn reliably from imperfect data. That is now the <a href="{{ '/research/#inference' | relative_url }}">first direction of my research</a>.</p>
-  </div>
-</section>
+    <!-- ============================================================ -->
+    <section class="chapter" id="fundamental" aria-labelledby="fundamental-title">
+      <header class="chapter__head">
+        <p class="chapter__date">2026&ndash;present</p>
+        <h2 class="chapter__title" id="fundamental-title">Return to fundamental research</h2>
+        <p class="chapter__intro">My work asks how AI can learn representations of complex natural and physical systems. Industry showed me where today&rsquo;s methods break: on observations that are noisy, incomplete, indirect and heterogeneous. Most of what I built there was proprietary and could not be published, so I returned to full-time research at UCL, where my doctoral work began in 2021, to pursue the questions underneath in the open.</p>
+      </header>
 
-<section class="split split--spaced">
-  <div class="split__label">
-    <h2 class="h3">Speaking</h2>
+      <ul class="milestones">
+        <li>
+          <p class="milestones__lead"><a href="{{ '/research/#inference' | relative_url }}">Inference from imperfect information</a></p>
+          <p class="milestones__note">Recovering identifiable representations from noisy, incomplete, corrupted and indirect observations: the problem I met in phone-camera vital signs, in neuroimaging and in sparse engineering measurements.</p>
+        </li>
+        <li>
+          <p class="milestones__lead"><a href="{{ '/research/#universal' | relative_url }}">Universal representations of nature</a></p>
+          <p class="milestones__note">Discovering shared mathematical, causal and computational structure across observational modalities, physical systems, scientific domains and scales: the question behind my work on biological ageing and on foundation models for engineering.</p>
+        </li>
+        <li>
+          <p class="milestones__lead"><a href="{{ '/research/#discovery' | relative_url }}">Compositional discovery of physical laws</a></p>
+          <p class="milestones__note">Discovering and composing computational primitives to represent complex physical mechanisms, explain emergent phenomena and perhaps uncover new scientific principles. This is the long-term aim.</p>
+        </li>
+      </ul>
+
+      <p class="chapter__text chapter__close">This is not a step away from building. I advise founders and investors on the technical foundations of AI companies, and I expect this research to become technology.</p>
+      <p class="chapter__links">
+        <a href="{{ '/research/' | relative_url }}">Research agenda &rarr;</a>
+        <a href="{{ '/advisory/' | relative_url }}">Technical advisory &rarr;</a>
+      </p>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="chapter chapter--major" id="physicsx" aria-labelledby="physicsx-title">
+      <header class="chapter__head">
+        <p class="chapter__date">2023&ndash;2026</p>
+        <h2 class="chapter__title" id="physicsx-title">Building PhysicsX</h2>
+        <p class="chapter__intro">I joined <a href="https://www.physicsx.ai/">PhysicsX</a> in 2023, before its Series A, as an early employee and its first research hire. The company builds AI for engineering in advanced industries, where models must learn from simulation and measurement data. Over about three years I helped establish its research capabilities and worked across research, engineering, production, delivery and commercial strategy, with industrial customers including Rio Tinto.</p>
+      </header>
+
+      <aside class="influence" aria-label="Scale">
+        <p class="chapter__label">Scale</p>
+        <p>When I joined, the company had about fifteen people and had not yet raised its Series A. It went on to raise a <a href="https://research.contrary.com/company/physicsx">$32m Series A</a> in 2023, a <a href="https://research.contrary.com/company/physicsx">$135m Series B</a> in 2025, and <a href="https://tech.eu/2026/06/08/physicsx-raises-300m-at-24bn-valuation/">$300m at a $2.4bn valuation</a> in 2026.</p>
+      </aside>
+
+      <div class="chapter__part">
+        <h3 class="chapter__label">Foundation model research</h3>
+        <div class="chapter__prose">
+          <p><strong>I initiated and initially led its <a href="https://airplane.physicsx.ai/">Large Physics Models</a> research.</strong> I developed approaches based on neural operators and geometric deep learning and worked on scaling them into foundation models for engineering simulation, starting with fluid dynamics. The research infrastructure I started for this work became foundational to the company and came to be used across most of its projects.</p>
+        </div>
+      </div>
+
+      <div class="chapter__part">
+        <h3 class="chapter__label">Commercial impact</h3>
+        <div class="chapter__prose">
+          <p><strong>I led the research that contributed to its first major commercial contract.</strong> I wrote neural-operator implementations that reached state-of-the-art results in internal comparative benchmarks, and presented the research directly to industrial customers. Beyond my own projects, I advised teams across the company&rsquo;s other industrial engagements on how to improve their models.</p>
+        </div>
+      </div>
+
+      <div class="chapter__part">
+        <h3 class="chapter__label">Establishing research capabilities</h3>
+        <div class="chapter__prose">
+          <p><strong>I established and led its data strategy</strong> for training foundation models, benchmarking and research, and introduced approaches from inverse problems and mathematical optimisation into its work.</p>
+          <p><strong>I trained the first four research hires after the Series A.</strong> Two of them went on to take over the Large Physics Models work.</p>
+          <p><strong>I established and ran its invited research seminar series,</strong> with fortnightly to monthly talks from universities and companies, including Professor <a href="https://www.ucl.ac.uk/mathematical-physical-sciences/departments/statistical-science/people/academic-and-lecturing-staff/professor-ricardo-silva">Ricardo Silva</a> (UCL) and Julian Suk (TUM), linking our work to academic and frontier AI research. My <a href="{{ '/research/#deep-random-features' | relative_url }}">ICLR 2025 paper</a> lists PhysicsX alongside UCL as an affiliation.</p>
+        </div>
+      </div>
+
+      <div class="chapter__part">
+        <h3 class="chapter__label">In public</h3>
+        <figure class="photo">
+          <img src="{{ '/assets/images/qcon-london-2024-800.jpg' | relative_url }}" srcset="{{ '/assets/images/qcon-london-2024-800.jpg' | relative_url }} 800w, {{ '/assets/images/qcon-london-2024-1400.jpg' | relative_url }} 1400w" sizes="(max-width: 1000px) 92vw, 760px" decoding="async" alt="Azhir speaking on stage at QCon London 2024" width="1800" height="1200" loading="lazy">
+          <figcaption>Speaking at QCon London, 2024.</figcaption>
+        </figure>
+        {%- for t in site.data.cv.talks %}{% if t.physicsx %}
+        <p class="chapter__text">{{ t.kind }}, {{ t.venue }} {{ t.when }}: {% if t.url %}<a href="{{ t.url }}">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}.</p>
+        {%- endif %}{% endfor %}
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="chapter" id="ventures" aria-labelledby="ventures-title">
+      <header class="chapter__head">
+        <p class="chapter__date">2020&ndash;2023</p>
+        <h2 class="chapter__title" id="ventures-title">Entrepreneur First and early ventures</h2>
+        <p class="chapter__intro">Before PhysicsX I built a venture, worked with research groups on the brain and the biology of ageing, and contributed to healthcare technology. I arrived at the company with experience across scientific research, applied machine learning, venture building and commercialisation.</p>
+      </header>
+
+      <div class="chapter__part" id="pulsepal">
+        <h3 class="chapter__label">Entrepreneur First and PulsePal</h3>
+        <div class="chapter__prose">
+          <p><strong>In 2020 I was selected for Entrepreneur First, where I co-founded PulsePal and led it as CEO until 2021.</strong> With a team that grew to ten engineers, scientists and clinicians, we built a first product that used deep learning to recover vital signs from noisy smartphone-camera video, so clinicians could monitor patients remotely. We signed letters of intent and data-sharing agreements with hospitals including Barts, Royal Papworth and Soba Hospital, and ran clinical trials while working towards MHRA and FDA approval.</p>
+          <p>My longer-term ambition was broader: to use multi-omic biological data and deep learning for personalised drug discovery.</p>
+        </div>
+        {% include video.html youtube="c9UPXZ7jqck" image="/assets/images/pulsepal-video.jpg" width=1280 height=720 duration="1:04"
+               title="PulsePal product video: a clinician texts a patient a link, and the patient takes a reading with their phone camera"
+               caption="PulsePal in one minute: a clinician texts a patient a link, the patient holds a finger over their phone camera, and deep learning recovers their vital signs from the noisy video." %}
+      </div>
+
+      <aside class="influence" aria-label="Intellectual origins">
+        <p class="chapter__label">Intellectual origins</p>
+        <p>In March 2020, around the time I started at Entrepreneur First, I attended an Institute of Applied Data Science colloquium with Jonas Adler of DeepMind and Professor Carola-Bibiane Schönlieb of the University of Cambridge, on AlphaFold and on deep learning from noisy observations. AlphaFold&nbsp;2&rsquo;s results were announced publicly that November. The colloquium shaped my interest in AI for scientific discovery, and the longer-term ambition behind PulsePal.</p>
+      </aside>
+
+      <div class="chapter__part">
+        <h3 class="chapter__label">Research collaborations</h3>
+        <ul class="milestones">
+          <li>
+            <p class="milestones__lead">Emma Robinson, King&rsquo;s College London</p>
+            <p class="milestones__note">Computational neuroimaging, geometric deep learning and learning from noisy signals. It shaped my interest in learning reliable representations from imperfect information.</p>
+          </li>
+          <li>
+            <p class="milestones__lead">Tamir Chandra, then at the University of Edinburgh</p>
+            <p class="milestones__note">Biological ageing, biomarker analysis and multimodal representation learning. It shaped my interest in integrating heterogeneous observations into shared representations.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="chapter__part">
+        <h3 class="chapter__label">Healthcare technology</h3>
+        <div class="chapter__prose">
+          <p><strong>In 2021 I applied machine learning to surgical decision support and critical care at Directed Systems.</strong> I introduced the company to deep learning for time series, set up its GDPR-compliant clinical data pipeline, and rebuilt the scientific story it told investors, which took investor invitations from 3 to 30 a month.</p>
+          <p>I also made early contributions to personalised healthcare technology at NU.</p>
+        </div>
+      </div>
+
+      <div class="chapter__part">
+        <h3 class="chapter__label">Venture building</h3>
+        <div class="chapter__prose"><p>I learned venture building directly from Lyle Fong, a serial founder and investor, on entrepreneurship and investment, and from Jonny Clifford, a partner at Entrepreneur First, on founder development and company formation. They taught me how technology is commercialised, how ventures are formed and how to recognise a real commercial opportunity. I now use that in <a href="{{ '/advisory/' | relative_url }}">technical advisory</a>.</p></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="chapter chapter--minor" id="early" aria-labelledby="early-title">
+      <header class="chapter__head">
+        <p class="chapter__date">Before 2020</p>
+        <h2 class="chapter__title" id="early-title">Early research and engineering</h2>
+        <p class="chapter__intro">My interests in scientific computing, optimisation and sustainability go back to work I did at school and at Cambridge.</p>
+      </header>
+
+      <ul class="milestones milestones--compact">
+        <li>
+          <p class="milestones__meta">Internship &middot; BAE Systems</p>
+          <p class="milestones__note">Calibration and optimisation software for the LEDs in augmented-reality displays, cutting their power use. It was adopted across the organisation.</p>
+        </li>
+        <li>
+          <p class="milestones__meta">Research project &middot; Cambridge Computer Laboratory</p>
+          <p class="milestones__note">A campus sensor network for real-time energy predictions. I presented the findings, on making the university greener, to the Vice-Chancellor.</p>
+        </li>
+        <li>
+          <p class="milestones__meta">Internship &middot; Cambridge Conservation Initiative</p>
+          <p class="milestones__note">Statistical models on LiDAR, hyperspectral and aerial imagery to predict regions of high biodiversity.</p>
+        </li>
+        <li>
+          <p class="milestones__meta">Student engineering &middot; Cambridge University Eco Racing</p>
+          <p class="milestones__note">Materials optimisation for the student team that designs, builds and races solar-powered cars.</p>
+        </li>
+        <li>
+          <p class="milestones__meta">Work experience &middot; Scottish and Southern Energy</p>
+          <p class="milestones__note">An early look at the energy industry.</p>
+        </li>
+      </ul>
+    </section>
+
   </div>
-  <div class="split__body">
-    <figure class="photo">
-      <img src="{{ '/assets/images/qcon-london-2024-800.jpg' | relative_url }}" srcset="{{ '/assets/images/qcon-london-2024-800.jpg' | relative_url }} 800w, {{ '/assets/images/qcon-london-2024-1400.jpg' | relative_url }} 1400w" sizes="(max-width: 900px) 92vw, 730px" decoding="async" alt="Azhir speaking on stage at QCon London 2024" width="1800" height="1200" loading="lazy">
-      <figcaption>Speaking at QCon London, 2024.</figcaption>
-    </figure>
-    <ul class="records">
-      {%- for t in site.data.cv.talks %}{% if t.physicsx %}
-      <li>
-        <p class="records__meta">{{ t.kind }} &middot; {{ t.venue }} &middot; {{ t.when }}</p>
-        <p class="records__title">{% if t.url %}<a href="{{ t.url }}">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}</p>
-      </li>
-      {%- endif %}{% endfor %}
-    </ul>
-  </div>
-</section>
+</div>
+<script src="{{ '/assets/js/chapters.js' | relative_url }}" defer></script>

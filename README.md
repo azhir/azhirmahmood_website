@@ -90,11 +90,11 @@ If it belongs in the menu, add it to `_data/nav.yml`.
 Save a still image in `assets/images/`, then use:
 
 ```liquid
-{% include video.html url="https://www.youtube.com/watch?v=..." image="/assets/images/my-video.jpg"
-   width=640 height=426 duration="1:21" title="What it shows" caption="One or two sentences." %}
+{% include video.html youtube="VIDEO_ID" image="/assets/images/my-video.jpg"
+   width=1280 height=720 duration="1:04" title="What it shows" caption="One or two sentences." %}
 ```
 
-It shows the image with a play button and links out to the video, so nothing from YouTube loads on the site and it stays tracker-free.
+The page shows the still with a play button. Pressing it plays the video in place using YouTube's privacy-enhanced player. Nothing from YouTube loads before that, so the site stays tracker-free.
 
 ### Mark missing information
 
@@ -106,6 +106,7 @@ Use `{% include todo.html text="What is needed" %}`. Add `block=true` for a box 
 - **`<ul class="records">`** lists items such as roles and talks. Each `<li>` has `records__meta`, `records__title` and an optional `records__note`.
 - **`<dl class="facts">`** gives labelled rows, each a `facts__row` containing `<dt>` and `<dd>`. Publications and the research agenda use it.
 - **`class="prose"`** on long text gives it article typography.
+- **Chapters** (the Industry page): `<div class="chapters">` with a `chapters__nav` list and `<section class="chapter">` blocks. Achievements go in `<div class="chapter__prose">` paragraphs that open with one bold sentence; lists (`<ul class="milestones">`) are only for named items with substance under each, such as research directions or collaborators. Styles are in `_sass/_chapters.scss`, and `assets/js/chapters.js` highlights the current chapter.
 
 ## Rules for this site
 

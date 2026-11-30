@@ -212,6 +212,7 @@
   text-decoration: none;
   background: var(--night);
   border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--line-2);
 }
 .video__link img { display: block; width: 100%; height: auto; transition: transform 0.3s ease, opacity 0.2s ease; }
 .video__link:hover img { opacity: 0.9; transform: scale(1.02); }
@@ -246,6 +247,7 @@
   background: rgba(7, 13, 22, 0.74);
   border-radius: 3px;
 }
+.video__frame { display: block; width: 100%; height: auto; border: 0; border-radius: 6px; background: var(--night); }
 .video figcaption { margin-top: 10px; font-size: 0.9rem; line-height: 1.55; color: var(--ink-3); }
 @media (prefers-reduced-motion: reduce) {
   .video__link img { transition: none; }
